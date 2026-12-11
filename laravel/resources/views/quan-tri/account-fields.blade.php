@@ -1,0 +1,5 @@
+<label class="adm-field">Họ tên<input class="adm-input" name="ho_ten" value="{{ $row->ho_ten??'' }}" required maxlength="100"></label>
+<label class="adm-field">Email<input class="adm-input" type="email" name="email" value="{{ $row->email??'' }}" required maxlength="100"></label>
+<label class="adm-field">{{ $row?'Mật khẩu mới (để trống nếu giữ)':'Mật khẩu' }}<input class="adm-input" type="password" name="password" autocomplete="new-password" minlength="8" maxlength="72" @if(!$row) required @endif></label>
+<label class="adm-field">Vai trò<select class="adm-select" name="vai_tro">@foreach(['khach_hang'=>'Khách hàng','nhan_vien'=>'Nhân viên','quan_tri'=>'Quản trị viên'] as $key=>$label)<option value="{{ $key }}" @selected(($row->vai_tro??'khach_hang')===$key)>{{ $label }}</option>@endforeach</select></label>
+<label class="adm-field">Trạng thái<select class="adm-select" name="trang_thai"><option value="hoat_dong" @selected(($row->trang_thai??'hoat_dong')==='hoat_dong')>Hoạt động</option><option value="bi_khoa" @selected(($row->trang_thai??'')==='bi_khoa')>Bị khóa</option></select></label>

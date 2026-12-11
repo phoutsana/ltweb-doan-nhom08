@@ -1,0 +1,5 @@
+@extends('layouts.admin')
+@section('title','Quản lý đánh giá')
+@section('content')
+<section class="adm-card"><h2>Đánh giá sản phẩm</h2><div class="adm-table-wrap table-responsive"><table class="adm-table"><thead><tr><th scope="col">Sản phẩm / khách</th><th scope="col">Số sao / nhận xét</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead><tbody>@forelse($rows as $row)<tr><td>{{ $row->ten_sp }}<br>{{ $row->ho_ten }}</td><td>{{ $row->so_sao }}/5 · {{ $row->nhan_xet }}</td><td><form method="post" action="{{ route('quan-tri.danh-gia.sua',$row->id) }}" class="adm-inline-form">@csrf<label>Hiển thị <select class="adm-select" name="trang_thai"><option value="hien_thi" @selected($row->trang_thai==='hien_thi')>Hiển thị</option><option value="an_vi_pham" @selected($row->trang_thai==='an_vi_pham')>Ẩn</option></select></label><button class="adm-btn">Lưu</button></form></td><td>@include('quan-tri.delete',['action'=>route('quan-tri.danh-gia.xoa',$row->id)])</td></tr>@empty<tr><td colspan="4">Chưa có đánh giá.</td></tr>@endforelse</tbody></table></div>@include('quan-tri.pagination')</section>
+@endsection

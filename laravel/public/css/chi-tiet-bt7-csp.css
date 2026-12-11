@@ -1,0 +1,651 @@
+/* BT7 CSP: chi-tiet - Bo cuc 2 cot hien dai (no inline styles) */
+
+.ct-page {
+    padding: 24px 16px 48px;
+}
+
+.ct-shell,
+[data-bt7-ct="ct001"] {
+    max-width: 1140px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+/* Luoi 2 cot */
+.ct-main-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 430px) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 32px;
+}
+
+/* Cot trai: Album anh */
+.ct-gallery,
+[data-bt7-ct="ct003"] {
+    margin: 0;
+}
+
+.ct-main-img-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+
+.ct-main-img-box img,
+[data-bt7-ct="ct004"] {
+    width: 100%;
+    height: 100%;
+    max-height: 410px;
+    object-fit: cover;
+    border-radius: 10px;
+    padding: 0;
+    background: transparent;
+}
+
+.ct-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.ct-thumb-link {
+    display: inline-flex;
+    width: 62px;
+    height: 62px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #e2e8f0;
+    background: #f8fafc;
+    transition: border-color 0.15s ease;
+}
+
+.ct-thumb-link:hover {
+    border-color: #2563eb;
+}
+
+.ct-thumb-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Cot phai: Thong tin & mua hang */
+.ct-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.ct-badge-mall {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+
+.ct-summary__head h2,
+[data-bt7-ct="ct002"] {
+    margin: 0 0 8px;
+    font-size: 24px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.ct-rating-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #475569;
+}
+
+.ct-rating-score {
+    color: #d97706;
+    font-weight: 700;
+}
+
+.ct-rating-count {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ct-rating-count:hover {
+    text-decoration: underline;
+}
+
+.ct-rating-sep {
+    color: #cbd5e1;
+}
+
+.ct-price-panel {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: #fff8f8;
+    border: 1px solid #fecdd3;
+}
+
+.ct-price-label {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.ct-price-value,
+[data-bt7-ct="ct022"] {
+    font-size: 26px !important;
+    font-weight: 800 !important;
+    color: #dc2626 !important;
+    line-height: 1.2;
+}
+
+.ct-sku-tag {
+    margin-left: auto;
+    font-size: 12.5px;
+    color: #475569;
+}
+
+.ct-meta-brief {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 13.5px;
+    color: #334155;
+    padding: 4px 2px;
+}
+
+.ct-meta-brief span {
+    color: #64748b;
+}
+
+.ct-variant-box {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.ct-variant-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.ct-variant-row:last-child {
+    margin-bottom: 0;
+}
+
+.ct-variant-label {
+    width: 76px;
+    flex-shrink: 0;
+    padding-top: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.nut-chon-nhom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+}
+
+.trang-thai-bien-the {
+    margin: 10px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d4ed8;
+}
+
+/* So luong (- / +) & nut mua */
+.ct-actions-panel,
+[data-bt7-ct="ct027"] {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.ct-buy-form,
+[data-bt7-ct="ct028"] {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+.fs-ct-qty-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.fs-ct-qty-wrap label {
+    width: 76px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.ct-qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #ffffff;
+    overflow: hidden;
+    height: 38px;
+}
+
+.ct-qty-btn {
+    width: 34px;
+    height: 100%;
+    border: 0;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.ct-qty-btn:hover:not(:disabled) {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.ct-qty-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.fs-ct-qty-input {
+    width: 50px;
+    height: 100%;
+    padding: 0 4px;
+    border: 0;
+    border-left: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    box-sizing: border-box;
+    -moz-appearance: textfield;
+}
+
+.fs-ct-qty-input::-webkit-outer-spin-button,
+.fs-ct-qty-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.ct-btn-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.ct-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 18px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: all 0.16s ease;
+}
+
+.ct-btn--cart,
+[data-bt7-ct="ct029"] {
+    background: #eff6ff !important;
+    color: #1d4ed8 !important;
+    border: 1.5px solid #2563eb !important;
+}
+
+.ct-btn--cart:hover,
+[data-bt7-ct="ct029"]:hover {
+    background: #dbeafe !important;
+}
+
+.ct-btn--buy {
+    background: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
+}
+
+.ct-btn--buy:hover {
+    background: #b91c1c;
+    border-color: #b91c1c;
+}
+
+.ct-btn--fav,
+[data-bt7-ct="ct030"] {
+    align-self: flex-start;
+    height: 38px;
+    padding: 0 14px;
+    font-size: 13px;
+    background: #ffffff !important;
+    color: #475569 !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+.ct-btn--fav:hover,
+[data-bt7-ct="ct030"]:hover {
+    border-color: #e11d48 !important;
+    color: #e11d48 !important;
+    background: #fff1f2 !important;
+}
+
+.ct-perks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 12.5px;
+    color: #475569;
+}
+
+/* Cac muc duoi */
+.ct-section {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.ct-section__title {
+    margin: 0 0 14px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.ct-desc,
+[data-bt7-ct="ct007"] {
+    margin: 0;
+    line-height: 1.65;
+    color: #334155;
+}
+
+.ct-price-text {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+[data-bt7-ct="ct011"] {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+[data-bt7-ct="ct012"] {
+    background: #f8fafc;
+}
+
+[data-bt7-ct="ct013"],
+[data-bt7-ct="ct014"],
+[data-bt7-ct="ct015"],
+[data-bt7-ct="ct016"],
+[data-bt7-ct="ct017"],
+[data-bt7-ct="ct018"],
+[data-bt7-ct="ct019"],
+[data-bt7-ct="ct020"],
+[data-bt7-ct="ct021"] {
+    padding: 11px 14px;
+    border: 1px solid #e2e8f0;
+}
+
+[data-bt7-ct="ct015"],
+[data-bt7-ct="ct017"],
+[data-bt7-ct="ct019"],
+[data-bt7-ct="ct021"] {
+    width: 180px;
+    font-weight: 600;
+    color: #334155;
+    background: #f8fafc;
+}
+
+[data-bt7-ct="ct025"] {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+[data-bt7-ct="ct026"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Luoi San pham lien quan */
+.ct-section .fs-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.ct-section .fs-product-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 12px;
+}
+
+.ct-section .fs-product-card__img-wrap {
+    display: block;
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.ct-section .fs-product-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ct-section .fs-product-card__body {
+    padding: 10px 2px 6px;
+}
+
+.ct-section .fs-product-card__title {
+    margin: 0 0 6px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.ct-section .fs-product-card__title a {
+    color: #0f172a;
+    text-decoration: none;
+}
+
+.ct-section .fs-product-card__price {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #dc2626;
+}
+
+.ct-section .fs-product-card__foot {
+    margin-top: 10px;
+}
+
+.ct-section .fs-product-card__foot a,
+.ct-section .fs-product-card__foot .fs-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 9px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #93c5fd;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: all 0.16s ease;
+}
+
+.ct-section .fs-product-card__foot a:hover,
+.ct-section .fs-product-card__foot .fs-btn:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border-color: #1d4ed8;
+    text-decoration: none;
+}
+
+@media (max-width: 900px) {
+    .ct-section .fs-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 860px) {
+    .ct-main-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .ct-main-img-box {
+        max-height: 360px;
+    }
+}
+
+@media (max-width: 600px) {
+    .ct-shell,
+    [data-bt7-ct="ct001"] {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .ct-btn-pair {
+        grid-template-columns: 1fr;
+    }
+
+    .ct-variant-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+@media (max-width: 520px) {
+    .ct-section .fs-product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* LTW04: product detail fits narrow viewports. */
+@media (max-width: 860px) {
+    .ct-page .ct-main-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .ct-page .ct-shell,
+    .ct-page .ct-gallery,
+    .ct-page .ct-section,
+    .ct-page .ct-variant-box,
+    .ct-page .fs-table-wrap {
+        min-width: 0;
+        max-width: 100%;
+    }
+    .ct-page #ct-chon-bien-the {
+        min-width: 0;
+        max-width: 100%;
+        width: 100%;
+    }
+    .ct-page .ct-section .fs-table {
+        table-layout: fixed;
+        width: 100%;
+    }
+    .ct-page .ct-section .fs-table th,
+    .ct-page .ct-section .fs-table td {
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+}
+@media (max-width: 480px) {
+    .ct-page .ct-shell,
+    .ct-page .ct-section {
+        padding: 12px;
+    }
+    .ct-page .ct-section .fs-table th,
+    .ct-page .ct-section .fs-table td {
+        padding: 5px 3px;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+    .ct-page .ct-section .fs-table th:nth-child(1) { width: 25%; }
+    .ct-page .ct-section .fs-table th:nth-child(2),
+    .ct-page .ct-section .fs-table th:nth-child(3) { width: 15%; }
+    .ct-page .ct-section .fs-table th:nth-child(4) { width: 25%; }
+    .ct-page .ct-section .fs-table th:nth-child(5) { width: 20%; }
+    .ct-page .ct-section .hop-bang table {
+        table-layout: fixed;
+    }
+    .ct-page .ct-section .hop-bang th,
+    .ct-page .ct-section .hop-bang td {
+        padding: 7px;
+        overflow-wrap: anywhere;
+    }
+    .ct-page .ct-price-panel,
+    .ct-page .ct-meta-brief,
+    .ct-page .ct-summary {
+        overflow-wrap: anywhere;
+    }
+    .ct-page .fs-ct-qty-wrap { flex-wrap: wrap; }
+    .ct-page .ct-btn { min-width: 0; white-space: normal; }
+}

@@ -1,0 +1,425 @@
+/* Styles extracted from inc/header.php & customer topbar layout (BT7: no inline styles, CSP safe). */
+
+.bt7-site-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.bt7-site-logo-link {
+    display: inline-block;
+}
+
+.bt7-site-logo {
+    width: auto;
+    height: 70px;
+    margin-bottom: 10px;
+}
+
+.bt7-site-title {
+    margin: 0;
+}
+
+.bt7-site-slogan {
+    margin-top: 5px;
+}
+
+.so-luong-gio-hang {
+    font-weight: bold;
+    color: #facc15;
+}
+
+.bt7-admin-menu-parent {
+    position: relative;
+}
+
+.bt7-admin-menu-toggle {
+    color: #fcd34d;
+    background: transparent;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.bt7-admin-submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #1e3a8a;
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+    min-width: 190px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    border-radius: 4px;
+}
+
+.bt7-admin-menu-parent:hover > .bt7-admin-submenu,
+.bt7-admin-menu-parent.is-open > .bt7-admin-submenu {
+    display: block;
+}
+
+.bt7-admin-submenu li {
+    padding: 6px 15px;
+}
+
+.bt7-admin-submenu a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+}
+
+.bt7-admin-submenu a:hover,
+.bt7-admin-submenu a:focus-visible {
+    text-decoration: underline;
+}
+
+/* BT7 - Dang xuat bang POST */
+.bt7-logout-form {
+    margin: 0;
+    padding: 0;
+    display: block;
+}
+
+.bt7-logout-button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    background: transparent;
+    border: none;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.bt7-logout-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+}
+
+/* Topbar 1 hang phong cach xanh dam cho giao dien khach */
+.fs-topbar {
+    background: linear-gradient(90deg, #0b1f5c 0%, #163a8a 55%, #0e276e 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    position: sticky;
+    top: 0;
+    z-index: 120;
+    width: 100%;
+    color: #ffffff;
+}
+
+.fs-topbar__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.fs-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.fs-brand__img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    border-radius: 6px;
+    background-color: #ffffff;
+    padding: 2px;
+    display: block;
+}
+
+.fs-brand__text {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.fs-nav {
+    flex: 1 1 auto;
+}
+
+.fs-nav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.fs-nav__item {
+    display: inline-flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.fs-nav__link {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration: none;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.fs-nav__link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.14);
+    text-decoration: none;
+}
+
+.fs-nav__link[aria-current="page"] {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.fs-nav__link--accent {
+    color: #fde68a;
+}
+
+.fs-topbar__right {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.fs-search-box {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    padding: 0 10px 0 14px;
+    height: 34px;
+    width: 210px;
+    margin: 0;
+}
+
+.fs-search-box__input {
+    position: relative;
+    z-index: 2;
+    border: 0;
+    background: transparent;
+    width: 100%;
+    font-size: 13px;
+    color: #ffffff;
+    outline: none;
+    padding: 0;
+}
+
+.fs-search-box__input::placeholder {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.fs-search-box__btn {
+    position: relative;
+    z-index: 2;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 0 0 6px;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.fs-icon-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.fs-icon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 15px;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 0;
+    cursor: pointer;
+}
+
+.fs-icon-btn:hover {
+    background-color: rgba(255, 255, 255, 0.24);
+    text-decoration: none;
+}
+
+.fs-cart-badge {
+    position: absolute;
+    top: -3px;
+    right: -4px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background-color: #f59e0b;
+    color: #111111;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 17px;
+    text-align: center;
+}
+
+/* Dropdown menu khi bam icon nguoi dung (an mac dinh, chi mo khi co class is-open) */
+.fs-user-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    z-index: 160;
+}
+
+.fs-user-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 225px;
+    background-color: #0f296b;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 8px;
+    padding: 6px 0;
+    z-index: 999;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+    color: #ffffff;
+}
+
+.fs-user-dropdown.is-open .fs-user-menu {
+    display: block;
+}
+
+.fs-user-menu__header {
+    padding: 8px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    margin-bottom: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.fs-user-menu__header strong {
+    font-size: 13px;
+    color: #ffffff;
+}
+
+.fs-user-menu__header span {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.fs-user-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #ffffff;
+    text-decoration: none;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.fs-user-menu__item:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    text-decoration: none;
+}
+
+.fs-user-menu__form {
+    margin: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    margin-top: 4px;
+    padding-top: 4px;
+}
+
+.fs-mobile-menu-btn {
+    display: none;
+}
+
+@media (max-width: 1024px) {
+    .fs-search-box {
+        width: 165px;
+    }
+}
+
+@media (max-width: 768px) {
+    .fs-topbar__inner {
+        flex-wrap: wrap;
+        padding: 10px 16px;
+    }
+
+    .fs-mobile-menu-btn {
+        display: inline-flex;
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.12);
+    }
+
+    .fs-nav {
+        display: none;
+        width: 100%;
+    }
+
+    .fs-nav.is-open {
+        display: block;
+    }
+
+    .fs-nav__list {
+        justify-content: flex-start;
+    }
+
+    .fs-topbar__right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .fs-search-box {
+        flex: 1;
+        width: auto;
+    }
+}
+

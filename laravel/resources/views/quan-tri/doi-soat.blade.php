@@ -1,0 +1,11 @@
+@extends('layouts.admin')
+@section('title', 'Đối soát VNPay - Fashion Store')
+@section('content')
+<section class="adm-card ltw-order-card">
+<p class="ltw-eyebrow">FASHION STORE · QUẢN TRỊ</p><h2>Đối soát giao dịch VNPay</h2>
+<p>Đối chiếu số tiền, mã giao dịch, trạng thái đơn và kết quả xác thực IPN. Bảng chỉ đọc; không dùng xác nhận thủ công thay cho cổng thanh toán.</p>
+<div class="ltw-table-wrap table-responsive"><table class="ltw-order-table"><thead><tr><th scope="col">Đơn / Mã tham chiếu</th><th scope="col">Mã giao dịch cổng</th><th scope="col">Số tiền giao dịch / đơn</th><th scope="col">Thời gian</th><th scope="col">Kết quả / IPN</th><th scope="col">Đối chiếu</th></tr></thead><tbody>
+@forelse($payments as $gd)<tr><td><a href="{{ route('quan-tri.don-hang.chi-tiet',$gd->don_hang_id) }}">Đơn #{{ $gd->don_hang_id }}</a><br>{{ $gd->ma_tham_chieu }}</td><td>{{ $gd->ma_giao_dich_cong ?: 'Chưa có' }}</td><td>{{ number_format($gd->so_tien,0,',','.') }} đ<br>{{ number_format($gd->tong_don,0,',','.') }} đ</td><td>Tạo: {{ $gd->ngay_tao }}<br>Xử lý: {{ $gd->ngay_xu_ly ?? 'Chưa có' }}</td><td>{{ ['cho_thanh_toan'=>'Chờ thanh toán','thanh_cong'=>'Thành công','that_bai'=>'Thất bại','het_han'=>'Hết hạn','can_doi_soat'=>'Cần đối soát'][$gd->trang_thai] ?? $gd->trang_thai }}<br>Mã phản hồi: {{ $gd->ma_phan_hoi ?? '—' }}<br>Chữ ký: {{ $gd->chu_ky_hop_le === null ? 'Chưa nhận' : ($gd->chu_ky_hop_le ? 'Hợp lệ' : 'Không hợp lệ') }}<br>Nguồn: {{ $gd->nguon_cap_nhat ?? '—' }}</td><td>@if($gd->so_tien != $gd->tong_don || $gd->trang_thai==='can_doi_soat' || ($gd->trang_thai==='thanh_cong' && (!$gd->chu_ky_hop_le || $gd->nguon_cap_nhat!=='vnpay_ipn' || !in_array($gd->tt_don,['da_thanh_toan','dang_giao','hoan_tat'],true)))) Cần kiểm tra @elseif($gd->trang_thai==='thanh_cong') Khớp đơn và IPN @else Chưa có thanh toán thành công @endif</td></tr>@empty<tr><td colspan="6">Chưa có giao dịch.</td></tr>@endforelse
+</tbody></table></div><div class="ltw-actions">@if($payments->previousPageUrl())<a class="ltw-button ltw-button--secondary" href="{{ $payments->previousPageUrl() }}">Trang trước</a>@endif<span>Trang {{ $payments->currentPage() }} / {{ $payments->lastPage() }}</span>@if($payments->nextPageUrl())<a class="ltw-button ltw-button--secondary" href="{{ $payments->nextPageUrl() }}">Trang sau</a>@endif</div>
+</section>
+@endsection

@@ -1,0 +1,560 @@
+/* BT7 CSP: don-hang - Giao dien nhe nhang, ro rang tung buoc */
+
+.dh-wrap,
+[data-bt7-dh="dh001"] {
+    max-width: 1180px;
+    margin: 28px auto 44px;
+    padding: 0 16px;
+}
+
+.dh-card {
+    background: #ffffff;
+    border: 1px solid #e0ecff;
+    border-radius: 18px;
+    padding: 26px 28px;
+    box-shadow: 0 12px 30px rgba(30, 58, 138, 0.06);
+}
+
+.dh-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eef2ff;
+}
+
+.dh-heading-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dh-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #2563eb;
+}
+
+.dh-top-bar h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* Cum nut sap xep */
+.dh-sort-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.dh-sort-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid #dbeafe;
+    background: #f8fbff;
+    color: #1e3a8a;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+}
+
+.dh-sort-btn:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+    text-decoration: none;
+}
+
+.dh-sort-btn.is-active {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    border-color: #1d4ed8;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+}
+
+/* Khung bang don hang */
+.dh-table-scroll,
+[data-bt7-dh="dh008"],
+[data-bt7-dh="dh022"] {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.dh-table,
+[data-bt7-dh="dh009"],
+[data-bt7-dh="dh023"] {
+    width: 100%;
+    min-width: 860px;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+.dh-table thead th {
+    background: #f4f8ff;
+    color: #1e3a8a;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 13px 14px;
+    text-align: left;
+    border-bottom: 1px solid #dbeafe;
+    white-space: nowrap;
+}
+
+.dh-table tbody td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #1e293b;
+    vertical-align: middle;
+}
+
+.dh-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.dh-table tbody tr:hover {
+    background: #fafdff;
+}
+
+.dh-stt-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.dh-code-main {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 14px;
+}
+
+.dh-code-sub {
+    display: inline-block;
+    margin-top: 3px;
+    font-size: 12px;
+    color: #64748b;
+    word-break: break-word;
+}
+
+.dh-money {
+    color: #e11d48;
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* Cac buoc gon trong bang danh sach */
+.dh-mini-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    max-width: 270px;
+}
+
+.dh-mini-step {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    background: #f8fafc;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.dh-mini-step.is-done {
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #a7f3d0;
+}
+
+.dh-mini-step.is-current {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #93c5fd;
+}
+
+/* Nut Xem chi tiet tren 1 dong */
+.dh-table th:last-child,
+.dh-table td:last-child {
+    white-space: nowrap;
+    width: 132px;
+    text-align: center;
+}
+
+.dh-detail-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 13px;
+    border-radius: 9px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+}
+
+.dh-detail-link:hover {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+    text-decoration: none;
+}
+
+/* Thanh tien trinh 4 buoc o trang chi tiet */
+.dh-stepper {
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 16px;
+    border-radius: 14px;
+    background: #f8fbff;
+    border: 1px solid #dbeafe;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.dh-stepper__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dh-stepper__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.dh-stepper__item.is-done {
+    border-color: #a7f3d0;
+    background: #f0fdf4;
+    color: #047857;
+}
+
+.dh-stepper__item.is-done .dh-stepper__num {
+    background: #10b981;
+    color: #ffffff;
+}
+
+.dh-stepper__item.is-current {
+    border-color: #93c5fd;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.dh-stepper__item.is-current .dh-stepper__num {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.dh-status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.dh-status-pill--active {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+.dh-status-pill--cancel {
+    background: #fff1f2;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+}
+
+.dh-cancel-banner {
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    background: #fff1f2;
+    color: #9f1239;
+    border: 1px solid #fecdd3;
+}
+
+.dh-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.dh-info-box {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.dh-info-box span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.dh-ship-note {
+    margin: 0 0 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #f8fbff;
+    border: 1px solid #e0ecff;
+    color: #1e293b;
+    font-size: 13.5px;
+}
+
+.dh-subtitle {
+    margin: 20px 0 12px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.dh-admin-form {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dh-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+[data-bt7-dh="dh002"] {
+    background: #fff1f2;
+    color: #be123c;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    border: 1px solid #fecdd3;
+    font-weight: 500;
+}
+
+[data-bt7-dh="dh003"] {
+    background: #f0fdf4;
+    color: #15803d;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    border: 1px solid #bbf7d0;
+    font-weight: 500;
+}
+
+[data-bt7-dh="dh015"] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+[data-bt7-dh="dh016"] {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+@media (max-width: 768px) {
+    .dh-card {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .dh-stepper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dh-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Banner dat hang thanh cong noi bat */
+.dh-success-hero {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    margin: 0 0 20px;
+    border-radius: 12px;
+    border: 1px solid #86efac;
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    box-shadow: 0 6px 18px rgba(22, 163, 74, 0.12);
+}
+
+.dh-success-hero__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #16a34a;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+}
+
+.dh-success-hero__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.dh-success-hero__title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #14532d;
+    margin-bottom: 4px;
+}
+
+.dh-success-hero__desc {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    color: #166534;
+}
+
+.dh-success-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+    color: #15803d;
+}
+
+.dh-alert {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.dh-alert--success {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.dh-alert--error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+@media (max-width: 600px) {
+    .dh-success-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+.dh-inline-form {
+    display: inline-block;
+    margin-top: 6px;
+}
+
+.dh-cancel-btn {
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid #fca5a5;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dh-cancel-btn:hover {
+    background-color: #fee2e2;
+}
+.dh-reorder-link {
+    display: inline-block;
+    margin-top: 6px;
+    margin-left: 6px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid #93c5fd;
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.dh-reorder-link:hover {
+    background-color: #dbeafe;
+}
+.dh-rebuy-btn {
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid #93c5fd;
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dh-rebuy-btn:hover {
+    background-color: #dbeafe;
+}

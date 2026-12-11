@@ -1,0 +1,29 @@
+/* Reuse the original Fashion Admin palette, sidebar and cards. */
+.adm-main-wrap,.adm-content,.adm-card{min-width:0;max-width:100%}
+.adm-content{overflow-wrap:anywhere}
+.adm-card h2,.adm-card h3{margin-top:0}
+.adm-card p{margin:0 0 10px}
+.adm-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;align-items:end;margin:12px 0}
+.adm-field{display:flex;flex-direction:column;gap:4px;min-width:0;font-weight:600}
+.adm-field input,.adm-field select,.adm-field textarea{width:100%;min-width:0;font:inherit;font-weight:400}
+.adm-field textarea{resize:vertical;min-height:70px}
+.adm-field--wide{grid-column:1/-1}
+.adm-table-wrap,.ltw-table-wrap{overflow-x:auto;max-width:100%}
+.adm-table td,.ltw-order-table td{vertical-align:top;overflow-wrap:anywhere}
+.adm-table .adm-field{min-width:120px}
+.adm-table .adm-inline-form{flex-wrap:wrap}
+.adm-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.adm-delete{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;margin:6px 0}
+.adm-delete label{display:flex;gap:4px;align-items:center}
+.adm-preview{width:76px;height:76px;object-fit:cover;border:1px solid var(--adm-border);border-radius:6px}
+.adm-chart{position:relative;height:300px;width:100%}
+.adm-note{color:var(--adm-muted);font-size:13px}
+.adm-box{border:1px solid var(--adm-border);border-radius:8px;padding:12px;margin:12px 0}
+.adm-current-user{font-size:13px;max-width:260px;overflow-wrap:anywhere}
+.adm-body .ltw-order-card{max-width:100%;margin:0;padding:0;border:0;box-shadow:none}
+.adm-body .ltw-order-page{max-width:100%;padding:0;margin:0}
+.adm-body .ltw-form input,.adm-body .ltw-form select,.adm-body .ltw-form textarea{max-width:100%}
+.adm-body .ltw-order-table th,.adm-body .ltw-order-table td{padding:10px}
+.adm-body .ltw-button{white-space:normal}
+.adm-body button:focus-visible,.adm-body a:focus-visible,.adm-body input:focus-visible,.adm-body select:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+@media(max-width:768px){.adm-current-user{display:none}.adm-topbar__title{font-size:15px;white-space:normal}.adm-content{padding:12px}.adm-kpi-grid{grid-template-columns:1fr}.adm-chart{height:250px}}

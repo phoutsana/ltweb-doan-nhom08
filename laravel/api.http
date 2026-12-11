@@ -1,0 +1,60 @@
+# LTW04 REST API — VS Code REST Client
+# For authorized writes, use local development ONLY. Sign in as admin in browser,
+# copy the local session cookie and meta csrf-token (do not commit real values).
+@base = http://127.0.0.1:8001
+@sessionCookie = PASTE_LOCAL_SESSION_COOKIE_HERE
+@csrf = PASTE_LOCAL_CSRF_TOKEN_HERE
+
+### 200 — public paginated catalogue
+GET {{base}}/api/san-pham?per_page=7
+Accept: application/json
+
+### 200 — product detail including variants
+GET {{base}}/api/san-pham/5
+Accept: application/json
+
+### 404 — nonexistent product
+GET {{base}}/api/san-pham/99999999
+Accept: application/json
+
+### 422 — invalid pagination
+GET {{base}}/api/san-pham?per_page=0
+Accept: application/json
+
+### 419 — unauthenticated and missing CSRF (no stock change)
+PATCH {{base}}/api/bien-the/13/ton-kho
+Accept: application/json
+Content-Type: application/json
+
+{"delta":1,"ghi_chu":"CSRF test"}
+
+### 422 — authorized request but invalid delta (no stock change)
+PATCH {{base}}/api/bien-the/13/ton-kho
+Accept: application/json
+Content-Type: application/json
+Cookie: {{sessionCookie}}
+X-CSRF-TOKEN: {{csrf}}
+
+{"delta":0,"ghi_chu":"Validation test"}
+
+### 200 — admin test: add ONE item (actual local test stock changes)
+# Use a test variant, capture before/after; then run the inverse request once.
+PATCH {{base}}/api/bien-the/13/ton-kho
+Accept: application/json
+Content-Type: application/json
+Cookie: {{sessionCookie}}
+X-CSRF-TOKEN: {{csrf}}
+
+{"delta":1,"ghi_chu":"API test +1"}
+
+### 200 — restore only if previous +1 succeeded
+PATCH {{base}}/api/bien-the/13/ton-kho
+Accept: application/json
+Content-Type: application/json
+Cookie: {{sessionCookie}}
+X-CSRF-TOKEN: {{csrf}}
+
+{"delta":-1,"ghi_chu":"API test restore -1"}
+
+### 403 — use the same PATCH with a CUSTOMER session/CSRF, not an admin
+# Never share or commit cookies, real credentials or CSRF tokens.
