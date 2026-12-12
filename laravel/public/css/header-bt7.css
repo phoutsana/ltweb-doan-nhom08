@@ -423,3 +423,13 @@
     }
 }
 
+
+/* LTW04 mobile menu v2: keep links reachable without JavaScript. */
+@media (max-width: 768px) {
+    .fs-topbar .fs-nav { display: block; width: 100%; min-width: 0; }
+    html:not(.js) .fs-topbar .fs-mobile-menu-btn { display: none; }
+    html.js .fs-topbar .fs-nav { display: none; }
+    html.js .fs-topbar .fs-nav.is-open { display: block; }
+    html.js .fs-topbar .fs-nav__list.mo { display: flex; flex-direction: column; align-items: stretch; }
+    .fs-topbar .fs-nav__link { white-space: normal; }
+}

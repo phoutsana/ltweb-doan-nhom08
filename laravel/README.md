@@ -103,3 +103,12 @@ Middleware `PhanQuyen` kiểm tra vai trò và trạng thái; kiểm tra chủ �
 ## 8. Tình trạng bản cập nhật
 
 Bản Laravel hợp nhất từ ZIP mới nhất của nhóm. Thêm quản trị, đơn hàng/đổi trả, bảng đối soát, thống kê, REST API, bảo mật header. Giữ nguyên mã giỏ hàng, dịch vụ đặt hàng, VNPay và Migration gốc; bổ sung màn hình đổi trả vào chi tiết đơn. Chỉ giữ dữ liệu mẫu từ nguồn cũ; không đưa log/session/CSDL đang chạy hay .env vào gói. Không triển khai, không xác nhận kết quả kiểm thử tích hợp thay người dùng. Kết quả đã kiểm tra ở môi trường xây dựng: PHP lint, JS syntax, kiểm tra Route/View tĩnh và logic trạng thái/HMAC. Cần chạy thực tế trên MariaDB/Composer của nhóm.
+
+
+## Mở rộng LTW04: Mã giảm giá
+
+- Chạy `php artisan migrate` để thêm bảng `ma_giam_gia` và hai cột lịch sử trên `don_hang`. Không dùng `migrate:fresh` trên dữ liệu đang sử dụng.
+- Quản trị: `/quan-tri/ma-giam-gia`, tạo mã phần trăm 1–90, đơn tối thiểu, hạn sử dụng (ngày Việt Nam), bật/tắt. Ví dụ FASHION10 giảm 10%, đơn từ 300.000 đ. Không tự tạo mã trên production.
+- Khách: chọn hàng, xác nhận đặt hàng, nhập mã và bấm Áp dụng; tổng thanh toán được tính lại trên server. Bỏ mã để trở về giá gốc.
+- Mỗi đơn một mã; mã dùng nhiều lần, không giới hạn lượt; không tự động hoàn tiền. Đơn lưu mã và số tiền giảm tại lúc đặt, giá biến thể không đổi. COD và giao dịch VNPay cùng dùng tổng sau giảm; IPN, giữ/hủy/hoàn kho không đổi.
+- Kiểm thử thuần: `php artisan test --filter=Ltw04CouponTest`. Kiểm thử chức năng trên cơ sở dữ liệu local: mã hợp lệ, sai, hết hạn/tắt, dưới mức tối thiểu, bỏ mã, COD giảm giá và hủy đơn hoàn kho, VNPay đối chiếu số tiền sau giảm.

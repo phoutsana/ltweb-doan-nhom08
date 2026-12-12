@@ -2,6 +2,7 @@
 @section('title', $sp->ten . ' - Fashion Store')
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/chi-tiet-bt7-csp.css') }}">
+<link rel="stylesheet" href="{{ asset('css/ltw04-size-guide.css') }}">
 @endpush
 @section('content')
 <main class="noi-dung-chinh fs-container ct-page">
@@ -63,6 +64,7 @@
                         </div>
                         <p id="trang-thai-bien-the" class="trang-thai-bien-the" aria-live="polite">Đang chọn: {{ $selected['mau_sac'] }} / {{ $selected['kich_thuoc'] }} ({{ $selected['ton_kho'] }} sản phẩm có sẵn).</p>
                     </div>
+                    @include('partials.ltw04-size-guide')
                 @else
                     <p>Chưa có biến thể sản phẩm đang hoạt động.</p>
                 @endif
@@ -138,4 +140,5 @@
 @endsection
 @push('scripts')
 <script src="{{ asset('js/laravel-chi-tiet.js') }}" defer></script>
+<script src="{{ asset('js/ltw04-size-guide.js') }}" defer></script>
 @endpush

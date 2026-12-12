@@ -31,6 +31,7 @@ Route::middleware(['auth', \App\Http\Middleware\PhanQuyen::class.':khach_hang'])
     Route::get('/thanh-toan/{id}', [\App\Http\Controllers\VnpayController::class, 'show'])->whereNumber('id')->name('vnpay.thanh-toan');
     Route::post('/thanh-toan/{id}/vnpay', [\App\Http\Controllers\VnpayController::class, 'start'])->whereNumber('id')->name('vnpay.start')->block(15, 15);
     Route::get('/dat-hang', [\App\Http\Controllers\DatHangController::class, 'show'])->name('dat-hang')->block(15, 15);
+    Route::post('/dat-hang/ma-giam-gia', [\App\Http\Controllers\DatHangController::class, 'applyCoupon'])->name('dat-hang.ma-giam-gia')->middleware('throttle:30,1')->block(15, 15);
     Route::post('/dat-hang', [\App\Http\Controllers\DatHangController::class, 'store'])->name('dat-hang.gui')->block(30, 30);
     Route::get('/don-hang', [\App\Http\Controllers\DatHangController::class, 'index'])->name('don-hang');
     Route::get('/don-hang/{id}', [\App\Http\Controllers\DatHangController::class, 'detail'])->whereNumber('id')->name('don-hang.chi-tiet');
@@ -76,6 +77,13 @@ Route::middleware(['auth', \App\Http\Middleware\PhanQuyen::class.':quan_tri'])->
     Route::get('/lien-he', 'contacts')->name('lien-he');
     Route::post('/lien-he/{id}', 'readContact')->whereNumber('id')->name('lien-he.doc');
     Route::delete('/lien-he/{id}', 'deleteContact')->whereNumber('id')->name('lien-he.xoa');
+});
+
+// LTW04 extension: coupons are administered only by quan_tri.
+Route::middleware(['auth', \App\Http\Middleware\PhanQuyen::class.':quan_tri'])->prefix('quan-tri')->name('quan-tri.')->group(function () {
+    Route::get('/ma-giam-gia', [\App\Http\Controllers\MaGiamGiaController::class, 'index'])->name('ma-giam-gia');
+    Route::post('/ma-giam-gia', [\App\Http\Controllers\MaGiamGiaController::class, 'store'])->name('ma-giam-gia.them');
+    Route::post('/ma-giam-gia/{ma}/trang-thai', [\App\Http\Controllers\MaGiamGiaController::class, 'status'])->where('ma','[A-Za-z0-9_-]{1,32}')->name('ma-giam-gia.trang-thai');
 });
 
 // REST JSON endpoints. Keep the web middleware for session and CSRF-protected writes.

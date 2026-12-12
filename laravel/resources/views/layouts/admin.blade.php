@@ -22,6 +22,7 @@
         ['quan-tri.san-pham','Quản lý sản phẩm','quan-tri.san-pham*'],
         ['quan-tri.danh-muc','Quản lý danh mục','quan-tri.danh-muc*'],
         ['quan-tri.ton-kho','Biến thể và tồn kho','quan-tri.ton-kho*'],
+        ['quan-tri.ma-giam-gia','Mã giảm giá','quan-tri.ma-giam-gia*'],
     ] : [];
     $menu = array_merge($menu,[
         ['quan-tri.don-hang','Quản lý đơn hàng','quan-tri.don-hang*'],

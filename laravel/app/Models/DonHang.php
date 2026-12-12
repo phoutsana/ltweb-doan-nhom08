@@ -5,7 +5,7 @@ class DonHang extends Model
 {
     protected $table = 'don_hang';
     public $timestamps = false;
-    protected $fillable = ['ma_don', 'nguoi_dung_id', 'tong_tien', 'phuong_thuc_tt', 'trang_thai', 'thoi_diem_giu_den', 'ngay_dat', 'ngay_cap_nhat'];
+    protected $fillable = ['ma_don', 'nguoi_dung_id', 'tong_tien', 'ma_giam_gia', 'so_tien_giam', 'phuong_thuc_tt', 'trang_thai', 'thoi_diem_giu_den', 'ngay_dat', 'ngay_cap_nhat'];
     public function getNhanTrangThaiAttribute(): string
     {
         return match ($this->trang_thai) {

@@ -1,0 +1,32 @@
+/* LTW04: isolated, responsive size recommendation panel. */
+.ltw-size-guide {
+    min-width: 0;
+    max-width: 100%;
+    padding: 16px;
+    margin: 16px 0;
+    border: 1px solid #d5ddef;
+    border-radius: 14px;
+    background: #f6f8ff;
+    color: #172554;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+.ltw-size-guide[hidden], .ltw-size-guide [hidden] { display: none !important; }
+.ltw-size-guide h2 { font-size: 1.05rem; margin: 0 0 8px; }
+.ltw-size-guide__note, .ltw-size-guide__reference { font-size: .85rem; line-height: 1.5; }
+.ltw-size-guide__note { margin: 0 0 12px; }
+.ltw-size-guide__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.ltw-size-guide__fields > div { min-width: 0; }
+.ltw-size-guide label { display: block; margin-bottom: 5px; font-size: .875rem; font-weight: 600; }
+.ltw-size-guide input { width: 100%; min-width: 0; max-width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #a2afc8; border-radius: 7px; background: #fff; color: #172554; font: inherit; }
+.ltw-size-guide button { max-width: 100%; white-space: normal; }
+.ltw-size-guide__result { padding: 10px 12px; margin: 12px 0 0; border-radius: 8px; background: #e2eaff; color: #14275a; font-weight: 600; line-height: 1.55; }
+.ltw-size-guide__reference { margin-top: 12px; }
+.ltw-size-guide__reference summary { cursor: pointer; font-weight: 600; text-decoration: underline; }
+.ltw-size-guide__reference table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .8rem; }
+.ltw-size-guide__reference th, .ltw-size-guide__reference td { border: 1px solid #ccd5e7; padding: 5px; text-align: center; overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+    .ltw-size-guide { padding: 12px; }
+    .ltw-size-guide__fields { grid-template-columns: minmax(0, 1fr); }
+    .ltw-size-guide button { width: 100%; }
+}

@@ -76,9 +76,16 @@ class DatHangService
                 $items[] = [$bt, $qty]; $total += (int) $bt->gia * $qty;
             }
             if ($total < 1 || $total > 4294967295) $this->fail('Tổng tiền đơn hàng không hợp lệ.');
+            // Compute once more from the locked variant prices and coupon row.
+            $couponCode = MaGiamGiaService::normalize($shipping['ma_giam_gia'] ?? '');
+            $discount = app(MaGiamGiaService::class)->quote($couponCode, $total, true);
+            if ($discount !== (int)($shipping['giam_gia_du_kien'] ?? 0)) {
+                $this->fail('Mức giảm giá đã thay đổi. Vui lòng kiểm tra lại tổng tiền.');
+            }
+            $total -= $discount;
             $now = now('Asia/Ho_Chi_Minh');
             $online = $method === 'vnpay_sandbox';
-            $order = DonHang::create(['ma_don' => $code, 'nguoi_dung_id' => $userId, 'tong_tien' => $total, 'phuong_thuc_tt' => $method, 'trang_thai' => $online ? 'cho_thanh_toan' : 'moi', 'thoi_diem_giu_den' => $online ? $now->copy()->addMinutes(15) : null, 'ngay_dat' => $now]);
+            $order = DonHang::create(['ma_don' => $code, 'nguoi_dung_id' => $userId, 'tong_tien' => $total, 'ma_giam_gia' => $couponCode !== '' ? $couponCode : null, 'so_tien_giam' => $discount, 'phuong_thuc_tt' => $method, 'trang_thai' => $online ? 'cho_thanh_toan' : 'moi', 'thoi_diem_giu_den' => $online ? $now->copy()->addMinutes(15) : null, 'ngay_dat' => $now]);
             if ($online) {
                 DB::table('giao_dich_thanh_toan')->insert([
                     'don_hang_id' => $order->id, 'cong_thanh_toan' => 'vnpay_sandbox',

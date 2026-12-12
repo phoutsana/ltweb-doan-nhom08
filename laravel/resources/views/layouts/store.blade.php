@@ -8,13 +8,13 @@
     <title>@yield('title', 'Fashion Store')</title>
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/header-bt7.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/header-bt7.css') }}?v=menu2">
     <link rel="stylesheet" href="{{ asset('css/admin-menu-bt7.css') }}">
     <link rel="stylesheet" href="{{ asset('css/laravel-gio-hang.css') }}">
     <link rel="stylesheet" href="{{ asset('css/laravel-dat-hang.css') }}">
     @stack('styles')
     <script src="{{ asset('js/customer-store.js') }}" defer></script>
-    <script src="{{ asset('js/laravel-home-menu.js') }}" defer></script>
+    <script src="{{ asset('js/laravel-home-menu.js') }}?v=menu2" defer></script>
 </head>
 <body class="bo-cuc-trang">
     {{-- Catalog links are enabled. Unmigrated features remain disabled. --}}
