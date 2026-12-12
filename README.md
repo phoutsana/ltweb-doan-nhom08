@@ -1,177 +1,62 @@
-# Fashion Store – Nhóm 08
+# Fashion Store — LTW04 — Nhóm 08
 
-**Trường Đại học Sư phạm – Đại học Đà Nẵng**
+**Trường Đại học Sư phạm – Đại học Đà Nẵng | Khoa Toán – Tin**
 
-Fashion Store là dự án website bán hàng thời trang trực tuyến, được xây dựng trong khuôn khổ học phần **Lập trình Web**. Dự án sử dụng PHP và MySQL để xây dựng các chức năng quản lý sản phẩm, tài khoản người dùng, giỏ hàng, đơn hàng và quản trị hệ thống.
+- Học phần: Thiết kế và Lập trình Web, HK1 2026–2027.
+- Giảng viên: Nguyễn Hoàng Hải.
+- Đề tài LTW04: Cửa hàng thời trang có biến thể sản phẩm và thanh toán trực tuyến.
+- Bản triển khai: https://fashionnhom08.alwaysdata.net/
+- Kho mã nguồn: https://github.com/phoutsana/ltweb-doan-nhom08
 
-## 1. Công nghệ sử dụng
+## 1. Phiên bản dự án
 
-- **PHP >= 8.1:** Xử lý nghiệp vụ phía máy chủ.
-- **MySQL / phpMyAdmin:** Quản lý cơ sở dữ liệu `ltweb_nhom08`.
-- **PDO:** Kết nối và thao tác với cơ sở dữ liệu.
-- **HTML5, CSS3:** Xây dựng cấu trúc và giao diện website.
-- **JavaScript:** Xử lý tương tác, AJAX và Fetch API.
-- **Bootstrap:** Hỗ trợ thiết kế giao diện responsive.
-- **Session và Cookie:** Hỗ trợ quản lý đăng nhập và giỏ hàng.
+Bản đồ án cuối kỳ sử dụng **Laravel 12.77.0**, PHP 8.2 trở lên, MariaDB/MySQL, Blade, HTML5, CSS3, Bootstrap, JavaScript (Fetch API) và Chart.js. Hosting sử dụng PHP 8.3.
 
-## 2. Cấu trúc thư mục dự án
+- `laravel/`: dự án Laravel dùng để chạy, kiểm thử và triển khai đồ án LTW04.
+- Các tệp PHP và thư mục ở gốc kho: mã nguồn lịch sử của các bài tập nhóm 1–7, không phải bản Laravel đang triển khai.
+- Tag [`btn7`](https://github.com/phoutsana/ltweb-doan-nhom08/tree/btn7) đánh dấu commit `e071148`, đúng phiên bản được ghi trong báo cáo Bài tập 7.
+- Commit `a75323c`: bản chuyển sang Laravel và triển khai hosting.
+- Commit `e27ae08`: bản bổ sung mã giảm giá và gợi ý kích cỡ, kèm sửa lỗi giao diện. Những commit tài liệu hoặc sửa lỗi sau đó được theo dõi trên `main`.
 
-Dự án được tổ chức thành các thư mục và tệp chính như sau:
+## 2. Cài đặt và chạy
 
-| Thư mục / Tệp | Chức năng |
-|---|---|
-| `index.php` | Trang chủ, giới thiệu sản phẩm và danh mục |
-| `danh-sach.php` | Hiển thị, tìm kiếm và lọc sản phẩm |
-| `chi-tiet.php` | Hiển thị thông tin chi tiết sản phẩm |
-| `gio-hang.php` | Quản lý giỏ hàng |
-| `lien-he.php` | Biểu mẫu liên hệ |
-| `dang-ky.php` | Đăng ký tài khoản |
-| `dang-nhap.php` | Đăng nhập |
-| `dang-xuat.php` | Đăng xuất |
-| `don-hang.php` | Quản lý và xem thông tin đơn hàng |
-| `quan-tri.php` | Trang quản trị hệ thống |
-| `sua-san-pham.php` | Xử lý chỉnh sửa sản phẩm |
-| `inc/` | Chứa các tệp cấu hình, kết nối CSDL và hàm dùng chung |
-| `src/` | Chứa các lớp xử lý dữ liệu và nghiệp vụ |
-| `database/` | Chứa cấu trúc, dữ liệu mẫu và sơ đồ cơ sở dữ liệu |
-| `api/` | Chứa các tệp xử lý API |
-| `js/` | Chứa mã JavaScript |
-| `css/` | Chứa mã CSS |
-| `images/` | Chứa hình ảnh sản phẩm và tài nguyên giao diện |
-| `kiemtra/` | Lưu hình ảnh minh chứng kiểm thử |
-| `logs/` | Lưu nhật ký lỗi hệ thống |
-
-*Lưu ý: Danh sách trên là các thành phần chính được mô tả cho dự án; cần đối chiếu với cấu trúc mã nguồn thực tế trước khi hoàn thiện README.*
-
-## 3. Hướng dẫn cài đặt và chạy dự án Bài 7
-
-### 3.1. Yêu cầu môi trường
-- PHP 8.1 trở lên, có PDO MySQL.
-- XAMPP (Apache, MySQL) và Composer.
-- Trình duyệt web.
-
-### 3.2. Cài đặt thư viện
-Mở Terminal tại thư mục gốc dự án và chạy:
-
-
-**Bước 1: Tải mã nguồn**
-
-Clone dự án về máy tính:
-
-```bash
-git clone https://github.com/phoutsana/ltweb-doan-nhom08.git
-cd ltweb-doan-nhom08
-```
-
-**Bước 2: Cài đặt thư viện**
+Đọc [hướng dẫn kỹ thuật Laravel](laravel/README.md) để cài đặt, cấu hình CSDL, sử dụng tài khoản thử, xem bảng chức năng – URL và kiểm thử. Chạy các lệnh Composer và Artisan trong thư mục `laravel/`, không chạy bản PHP cũ ở gốc kho.
 
 ```powershell
+git clone https://github.com/phoutsana/ltweb-doan-nhom08.git
+cd ltweb-doan-nhom08/laravel
 composer install
 ```
-### 3.3. Cấu hình môi trường
-Sao chép `.env.example` thành `.env`:
 
-```powershell
-Copy-Item .env.example .env
-```
+Tiếp tục cấu hình `.env` và CSDL mới theo hướng dẫn kỹ thuật trước khi chạy migration. Không đưa `.env`, khóa bí mật, mật khẩu thực tế, `vendor/`, log hoặc dữ liệu phiên lên GitHub.
 
-Cấu hình mẫu để giảng viên chạy trên XAMPP:
+## 3. Chức năng chính
 
-```ini
-APP_DEBUG=true
-DB_HOST=localhost
-DB_PORT=3306
-DB_DATABASE=ltweb_nhom08
-DB_USERNAME=root
-DB_PASSWORD=
-```
+- Danh mục và sản phẩm thời trang; tìm kiếm, lọc, sắp xếp, phân trang.
+- Biến thể màu sắc × kích cỡ, giá và tồn kho theo biến thể, ảnh theo màu.
+- Giỏ hàng, đặt hàng COD, quản lý đơn hàng và tồn kho; đổi trả trong 7 ngày.
+- Tài khoản khách hàng, nhân viên xử lý đơn và quản trị viên; phân quyền trên máy chủ.
+- Quản trị sản phẩm, danh mục, tồn kho, đơn hàng, đổi trả, đối soát, thống kê và REST API.
+- Hai chức năng mở rộng: mã giảm giá và gợi ý kích cỡ theo số đo.
 
-Chỉnh các giá trị trong `.env` nếu MySQL trên máy dùng tài khoản, mật khẩu hoặc cổng khác. Không commit `.env` lên GitHub.
+**VNPay:** đã tích hợp mã nguồn Sandbox và kiểm thử chuyển hướng, số tiền trên localhost. Tại thời điểm cập nhật README, cấu hình VNPay và IPN trên hosting chưa hoàn tất. Không xác nhận thanh toán trực tuyến thành công khi chưa có callback thực tế từ cổng. COD đã hoạt động trên hosting.
 
-### 3.4. Khởi tạo cơ sở dữ liệu
-Bật MySQL trong XAMPP, truy cập `http://localhost/phpmyadmin/` và lần lượt nhập:
+## 4. Thành viên và phân công chức năng
 
-1. `database/schema.sql`
-2. `database/seed.sql`
+Bảng dưới đây cần được cả nhóm xác nhận theo phần việc thực tế trước khi nộp. Mỗi người phụ trách ít nhất một chức năng chính trọn vẹn từ CSDL tới giao diện, không chỉ dựa vào số commit.
 
-**Chú ý:** `schema.sql` có lệnh `DROP DATABASE`, chỉ nhập trên cơ sở dữ liệu thử nghiệm mới hoặc sau khi đã sao lưu. Không nhập lại trên CSDL đang có dữ liệu cần giữ.
-
-### 3.5. Tài khoản CSDL quyền tối thiểu
-Dùng tài khoản MySQL có quyền quản trị để thực hiện các câu lệnh trong `database/tai-khoan.sql`. Thay chuỗi mật khẩu giữ chỗ bằng một mật khẩu thử nghiệm riêng trước khi chạy, không ghi mật khẩu thật vào Git.
-
-Sau đó chỉnh `.env` để sử dụng `DB_USERNAME=nhom08_app`, `DB_PASSWORD` bằng mật khẩu vừa đặt, và `DB_HOST` khớp với host của tài khoản được tạo trong SQL.
-
-Tài khoản này chỉ được cấp SELECT, INSERT, UPDATE, DELETE trên `ltweb_nhom08.*`; không có CREATE, DROP, ALTER.
-
-### 3.6. Chạy bằng PHP Development Server
-Mở Terminal tại thư mục gốc dự án:
-
-```powershell
-php -S localhost:8000
-```
-
-Truy cập `http://localhost:8000/`.
-
-### 3.7. Chạy bằng Apache trong XAMPP
-Đặt thư mục dự án trong `C:\xampp\htdocs\ltweb-doan-nhom08`, bật Apache và MySQL rồi truy cập:
-
-`http://localhost/ltweb-doan-nhom08/`
-
-Tệp `.htaccess` chỉ được Apache áp dụng, không có tác dụng với `php -S`.
-
-### 3.8. Kiểm thử sau cài đặt
-- Truy cập trang chủ, đăng nhập, tìm kiếm, giỏ hàng, đơn hàng và quản trị.
-- Chạy các request trong `api.http` với cookie và CSRF hợp lệ.
-- Thực hiện các ca trong `tests/bao-mat.http` theo hướng dẫn.
-- Chạy `composer audit --locked`.
-- Kiểm tra `logs/php-error.log`, `logs/bao-mat.log` và Console trình duyệt.
-
-Không lưu mật khẩu, cookie phiên hoặc token CSRF thật trong mã nguồn và báo cáo.
-
-## 4. Tài khoản kiểm thử
-
-Các tài khoản dưới đây được sử dụng để kiểm tra chức năng đăng nhập và phân quyền (nếu đã được tạo trong cơ sở dữ liệu):
-
-| Vai trò | Email | Mật khẩu |
+| Họ và tên | MSSV | Chức năng chính phụ trách |
 |---|---|---|
-| Quản trị viên | `admin@fashionstore.com` | `123456` |
-| Khách hàng | `khach1@gmail.com` | `555555` |
+| Nguyễn Sơn Chu | 3120224020 | Cần nhóm xác nhận |
+| Ngô Hương Giang | 3120224040 | Cần nhóm xác nhận |
+| Lê Văn Mạnh | 3120224094 | Cần nhóm xác nhận |
+| KEOPHOXAY Phaeva | 3120224182 | Cần nhóm xác nhận |
+| XAYYATIEW Phoutsana | 3120224184 | Cần nhóm xác nhận |
 
-*Không sử dụng các mật khẩu kiểm thử này cho tài khoản thực tế hoặc môi trường triển khai công khai.*
+Tỷ lệ đóng góp và chữ ký được ghi trong báo cáo PDF theo yêu cầu giảng viên. Lịch sử Git cần phản ánh đóng góp thực tế.
 
-## 5. Các chức năng chính
+## 5. Kiểm thử và triển khai
 
-Dự án hướng đến việc xây dựng một website bán hàng thời trang với các chức năng:
+Xem [kết quả, phạm vi kiểm thử và hướng dẫn triển khai](laravel/README.md#6-kiểm-thử).
+Video YouTube và báo cáo PDF sẽ được bổ sung link sau khi nhóm hoàn thiện. Website cần duy trì hoạt động đến khi công bố điểm.
 
-- Hiển thị danh sách sản phẩm và danh mục sản phẩm.
-- Tìm kiếm, lọc, sắp xếp và phân trang sản phẩm.
-- Xem thông tin chi tiết sản phẩm.
-- Quản lý giỏ hàng.
-- Đăng ký, đăng nhập và đăng xuất tài khoản.
-- Quản lý thông tin đơn hàng.
-- Quản lý sản phẩm và dữ liệu thông qua trang quản trị.
-- Tiếp nhận thông tin liên hệ từ khách hàng.
-- Sử dụng cơ sở dữ liệu quan hệ để lưu trữ và quản lý dữ liệu.
-- Xử lý dữ liệu phía máy chủ bằng PHP và PDO.
-
-## 6. Thành viên nhóm
-
-- **Lớp:** 24CNTT2
-- **Khoa:** Toán – Tin
-- **Trường:** Đại học Sư phạm – Đại học Đà Nẵng
-
-**Danh sách thành viên:**
-
-1. **Nguyễn Sơn Chu** – MSSV: 3120224020
-2. **Ngô Hương Giang** – MSSV: 3120224040
-3. **Lê Văn Mạnh** – MSSV: 3120224094
-4. **KEOPHOXAY Phaeva** – MSSV: 3120224182
-5. **XAYYATIEW Phoutsana** – MSSV: 3120224184
-## 7. Mục tiêu dự án
-
-Thông qua dự án Fashion Store, nhóm vận dụng kiến thức đã học trong học phần Lập trình Web để xây dựng một website bán hàng trực tuyến. Đồng thời, nhóm có cơ hội thực hành thiết kế cơ sở dữ liệu, lập trình PHP hướng đối tượng, xử lý dữ liệu với MySQL, xây dựng giao diện người dùng và kiểm thử các chức năng của hệ thống.
-
----
-
-**Fashion Store – Nhóm 08**  
-*Dự án học tập – Học phần Lập trình Web*

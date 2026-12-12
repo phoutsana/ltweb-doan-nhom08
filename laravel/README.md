@@ -1,26 +1,28 @@
-# Fashion Store – LTW04 – Nhóm 08
+# Fashion Store — Hướng dẫn kỹ thuật LTW04
 
-Trường Đại học Sư phạm – Đại học Đà Nẵng, Khoa Toán – Tin. Học phần Thiết kế và Lập trình web, HK1 2026–2027.
+Dự án Laravel của nhóm 08. Thông tin đề tài và danh sách thành viên: [README gốc](../README.md).
 
-Đề tài: Cửa hàng thời trang có biến thể sản phẩm và thanh toán trực tuyến. Bản Laravel kế thừa website PHP của nhóm qua các bài tập 2–7. Không xóa mã cũ hoặc lịch sử Git.
+- Website: https://fashionnhom08.alwaysdata.net/
+- Laravel 12.77.0; PHP >= 8.2 (hosting PHP 8.3); Composer; MariaDB/MySQL.
+- Blade, HTML5/CSS3, Bootstrap, JavaScript Fetch API, Chart.js.
+- Bản Laravel dùng migrations và seeders riêng, không nhập đè schema của bản PHP Bài tập 7.
 
-## 1. Môi trường
+## 1. Cấu trúc mã nguồn
 
-- Laravel 12.77.0 (phiên bản theo composer.lock), PHP >= 8.2, Composer 2, MariaDB 10.4.32 trên XAMPP (hoặc MySQL/MariaDB tương thích các migration).
-- HTML5, CSS, JavaScript thuần, Bootstrap 5.3.3 (CSS cục bộ từ tài nguyên gốc, sử dụng ở khu vực quản trị), Blade, Eloquent / Query Builder, Chart.js 4.4.9 (CDN được ghim phiên bản).
-- PHP cần các extension Laravel yêu cầu, PDO MySQL, mbstring, fileinfo; bật MySQL trên XAMPP. Không cần npm hoặc Vite cho giao diện này.
-- Chỉ thư mục `laravel/public` được dùng làm document root của bản triển khai. Không công khai thư mục PHP cũ, `.env`, database, storage hoặc vendor.
+| Đường dẫn | Vai trò |
+|---|---|
+| `app/Http/Controllers/` | Điều phối request, validation, nghiệp vụ |
+| `app/Http/Middleware/` | Xác thực và phân quyền |
+| `app/Models/`, `app/Services/` | Dữ liệu, đặt hàng, tồn kho, thanh toán, mã giảm giá |
+| `routes/web.php`, `routes/console.php` | Route web, REST và tác vụ định kỳ |
+| `resources/views/` | Giao diện Blade và layout |
+| `public/` | Tài nguyên CSS, JS, hình ảnh; document root khi triển khai |
+| `database/migrations/`, `database/seeders/` | Cấu trúc và dữ liệu mẫu |
+| `tests/`, `api.http` | Kiểm thử và ví dụ request API |
 
-## 2. Cập nhật bản đang chạy trên máy Chu (ưu tiên)
+## 2. Cài đặt mới trên localhost
 
-1. Dừng PHP server và ngrok; sao lưu thư mục `laravel` hiện tại và xuất bản sao CSDL qua phpMyAdmin.
-2. Giải nén ZIP. Sao chép thư mục `laravel` trong ZIP vào thư mục dự án `ltweb-doan-nhom08` đang chứa `laravel`, chọn hợp nhất và Replace. Không tạo `laravel/laravel`. Không xóa thư mục hiện có. ZIP không chứa `.env`, vendor, log, session, cache, DB SQLite hay khóa bí mật.
-3. Mở Terminal trong thư mục `laravel` hiện có, chạy `php artisan optimize:clear`, `php artisan route:list --path=quan-tri`, `php artisan serve --port=8001`.
-4. Đăng nhập bằng Admin cũ rồi vào `http://127.0.0.1:8001/quan-tri`. Không chạy seed hay migrate:fresh vào CSDL đang dùng. Bản này không thay đổi cấu trúc Migration.
-
-## 3. Cài mới trên máy khác hoặc hosting
-
-Tại thư mục `laravel`:
+Cần PHP, Composer và MariaDB/MySQL đang hoạt động. Mở PowerShell trong thư mục `laravel/`.
 
 ```powershell
 composer install
@@ -28,87 +30,153 @@ Copy-Item .env.example .env
 php artisan key:generate
 ```
 
-Tạo CSDL MariaDB riêng (không trùng CSDL PHP cũ). Chỉnh DB_CONNECTION=mariadb, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD trong `.env`. Chỉ dùng root khi cài local. Giữ SESSION_DRIVER=file, CACHE_STORE=file, QUEUE_CONNECTION=sync nếu chưa thiết lập dịch vụ khác. Chỉnh APP_URL theo URL chạy.
+Chỉ sao chép `.env.example` và tạo APP_KEY khi cài mới, không ghi đè `.env` của bản đang chạy.
 
-Trên **CSDL mới, trống**, chạy:
+Tạo một CSDL MariaDB/MySQL **mới và trống**. Điền các biến kết nối trong `.env` của riêng máy:
+
+```ini
+APP_ENV=local
+APP_URL=http://127.0.0.1:8001
+DB_CONNECTION=mariadb
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=ltweb_nhom08_laravel
+DB_USERNAME=TEN_TAI_KHOAN_DB
+DB_PASSWORD=MAT_KHAU_DB_RIENG
+SESSION_DRIVER=file
+CACHE_STORE=file
+QUEUE_CONNECTION=sync
+```
+
+Thay tên CSDL nếu đã tồn tại. Điền thông tin DB hợp lệ, không commit `.env`. Cấu hình mật khẩu thử của các vai trò trước khi seed (xem mục 3).
 
 ```powershell
 php artisan migrate --seed
+php artisan storage:link
 php artisan serve --port=8001
 ```
 
-Trên CSDL thử nghiệm có thể chạy `php artisan migrate:fresh --seed` để chứng minh dựng lại dữ liệu từ đầu. Lệnh này xóa toàn bộ bảng trong CSDL đang kết nối: không chạy trên bản đang dùng, không chạy trên hosting có dữ liệu thật. Migration gốc dùng SQL MariaDB/MySQL, không dùng SQLite cho các migration nghiệp vụ.
+`storage:link` chỉ cần khi liên kết chưa tồn tại. Mở http://127.0.0.1:8001/. Xem các route bằng `php artisan route:list`.
 
-Cấu hình `VNP_TMN_CODE`, `VNP_HASH_SECRET`, `VNP_PAY_URL`, `VNP_RETURN_URL` từ Merchant Sandbox của nhóm trong `.env`. Chưa có khóa mới/URL IPN thì dùng COD để kiểm thử phần quản trị. Đừng dùng tiền thật; không tạo IPN giả trên môi trường công khai. Cần cấp lại khóa đã từng xuất hiện trong ảnh và không đưa khóa vào Git. IPN chính thức là `https://<hosting>/vnpay-ipn`, phải được VNPay cấu hình cho đúng Merchant.
+Chỉ dùng `php artisan migrate:fresh --seed` trên CSDL kiểm thử riêng được phép xóa hoàn toàn. Migration nghiệp vụ cần MariaDB/MySQL, không dùng SQLite mặc định. Không chạy lệnh này trên hosting hoặc CSDL đang sử dụng.
 
-## 4. Tài khoản mẫu (chỉ localhost)
+## 3. Tài khoản thử nghiệm
 
-| Vai trò | Email | Mật khẩu mẫu |
+| Vai trò | Email mẫu | Mật khẩu khi tạo dữ liệu mẫu |
 |---|---|---|
-| Khách | Không cần đăng nhập | — |
-| Khách hàng | khach1@gmail.com | 555555 |
-| Nhân viên xử lý đơn | nhanvien@fashionstore.com | NhanVien@123 |
-| Quản trị viên | admin@fashionstore.com | 123456 |
+| Quản trị viên | `admin@fashionstore.com` | Biến `LTW04_ADMIN_PASSWORD` trong `.env` |
+| Khách hàng | `khach1@gmail.com` | Biến `LTW04_CUSTOMER1_PASSWORD` trong `.env` |
+| Nhân viên | `nhanvien@fashionstore.com` | Biến `LTW04_STAFF_PASSWORD` trong `.env` |
 
-Nếu đã đổi mật khẩu, dùng mật khẩu hiện tại. Không sử dụng mật khẩu mẫu trên hosting công khai. Trước khi seed production, đặt các biến `LTW04_ADMIN_PASSWORD`, `LTW04_CUSTOMER1_PASSWORD`, `LTW04_CUSTOMER2_PASSWORD`, `LTW04_STAFF_PASSWORD` khác nhau, đủ mạnh (khuyến nghị 12 ký tự trở lên), rồi chạy migrate/seed trước khi cache config. Với CSDL đã seed, đổi mật khẩu trong khu vực tài khoản trước khi công khai.
+Các biến trên dùng khi seed tài khoản mới. Nếu mật khẩu đã được đổi trong hệ thống thì dùng mật khẩu mới; sửa `.env` không tự cập nhật mật khẩu trong CSDL. Khi cài mới, đặt mật khẩu thử riêng cho từng vai trò (bao gồm biến `LTW04_CUSTOMER2_PASSWORD` nếu tạo khách hàng mẫu thứ hai). Tài khoản thử trên hosting được cung cấp cho giảng viên qua kênh riêng, không đưa mật khẩu quản trị hoặc nhân viên đang dùng lên kho công khai.
 
-## 5. Chức năng – URL – quyền truy cập
+## 4. Bảng chức năng – URL
+
+URL dưới đây là đường dẫn tương đối so với APP_URL.
 
 | Chức năng | URL | Vai trò |
 |---|---|---|
 | Trang chủ | `/` | Mọi người |
-| Danh sách, tìm kiếm, lọc giá/danh mục, sắp xếp, phân trang | `/san-pham` | Mọi người |
-| Chi tiết, màu × cỡ, ảnh, tồn kho | `/san-pham/{id}` | Mọi người |
+| Danh sách, tìm kiếm, lọc, sắp xếp | `/san-pham` | Mọi người |
+| Chi tiết, biến thể, ảnh theo màu, gợi ý size | `/san-pham/{id}` | Mọi người |
 | Giỏ hàng theo biến thể | `/gio-hang` | Mọi người |
 | Đăng ký / đăng nhập | `/dang-ky`, `/dang-nhap` | Khách |
 | Tài khoản / đổi mật khẩu | `/tai-khoan` | Đã đăng nhập |
-| Đặt hàng COD / VNPay | `/dat-hang` | Khách hàng |
-| Đơn của tôi / chi tiết / hủy COD / yêu cầu đổi trả | `/don-hang`, `/don-hang/{id}` | Chủ đơn |
+| Đặt hàng, áp dụng hoặc bỏ mã giảm giá | `/dat-hang` | Khách hàng |
+| Đơn hàng cá nhân, chi tiết, hủy COD, yêu cầu đổi trả | `/don-hang`, `/don-hang/{id}` | Chủ đơn |
 | Thanh toán VNPay Sandbox | `/thanh-toan/{id}` | Chủ đơn |
-| Return URL, IPN | `/vnpay-return`, `/vnpay-ipn` | Cổng; xác thực chữ ký |
-| Tổng quan, lọc ngày, Chart.js | `/quan-tri` | Admin |
-| Danh mục thêm/sửa/xóa/ảnh | `/quan-tri/danh-muc` | Admin |
-| Sản phẩm thêm/sửa/xóa, biến thể, ảnh theo màu | `/quan-tri/san-pham` | Admin |
-| Điều chỉnh kho và lịch sử | `/quan-tri/ton-kho` | Admin |
-| Xử lý đơn theo trạng thái hợp lệ | `/quan-tri/don-hang` | Admin, nhân viên |
+| Return URL, IPN | `/vnpay-return`, `/vnpay-ipn` | Kiểm tra chữ ký; Return hiển thị, IPN cập nhật |
+| Tổng quan, lọc ngày, biểu đồ | `/quan-tri` | Admin |
+| Quản lý danh mục | `/quan-tri/danh-muc` | Admin |
+| Quản lý sản phẩm và biến thể | `/quan-tri/san-pham` | Admin |
+| Điều chỉnh và lịch sử tồn kho | `/quan-tri/ton-kho` | Admin |
+| Quản lý mã giảm giá | `/quan-tri/ma-giam-gia` | Admin |
+| Xử lý đơn hàng | `/quan-tri/don-hang` | Admin, nhân viên |
 | Đổi trả trong 7 ngày | `/quan-tri/doi-tra` | Admin, nhân viên |
-| Bảng đối soát (chỉ đọc) | `/quan-tri/doi-soat` | Admin, nhân viên |
-| Tài khoản, vai trò, khóa tài khoản | `/quan-tri/tai-khoan` | Admin |
-| Đánh giá / liên hệ cũ | `/quan-tri/danh-gia`, `/quan-tri/lien-he` | Admin |
-| REST đọc danh sách / chi tiết | GET `/api/san-pham`, `/api/san-pham/{id}` | Công khai |
-| REST ghi, cập nhật kho | PATCH `/api/bien-the/{id}/ton-kho` | Admin + session + CSRF |
+| Đối soát thanh toán | `/quan-tri/doi-soat` | Admin, nhân viên |
+| Tài khoản và phân quyền | `/quan-tri/tai-khoan` | Admin |
+| Quản lý đánh giá / liên hệ | `/quan-tri/danh-gia`, `/quan-tri/lien-he` | Admin |
+| REST danh sách / chi tiết | GET `/api/san-pham`, `/api/san-pham/{id}` | Công khai |
+| REST cập nhật tồn kho | PATCH `/api/bien-the/{id}/ton-kho` | Admin + session + CSRF |
 
-Middleware `PhanQuyen` kiểm tra vai trò và trạng thái; kiểm tra chủ đơn trong Controller/Service. Mọi thao tác ghi trên web dùng CSRF, validation, query có binding. API trả JSON; ví dụ kiểm thử trong `api.http`. Biến thể và điều chỉnh kho sử dụng `fetch + JSON`; form HTML vẫn dùng được khi tắt JS. Hạn chế xóa sản phẩm/biến thể đã có đơn, không xóa đơn hay giao dịch để giữ đối soát. Đổi trả hoàn kho khi đã nhận lại hàng; việc hoàn tiền/gửi hàng thay thế được nhân viên thực hiện ngoài hệ thống. Không tạo nút xác nhận VNPay thủ công.
+Middleware `PhanQuyen` kiểm tra vai trò và trạng thái tài khoản. Controller/Service kiểm tra chủ sở hữu đơn; thao tác ghi sử dụng validation, CSRF và truy vấn có binding. REST trả JSON, ví dụ trong `api.http`. Biến thể và điều chỉnh kho sử dụng Fetch API; cần kiểm chứng biểu mẫu nghiệp vụ khi tắt JavaScript trên bản cuối.
 
-## 6. Kiểm thử tại localhost
+## 5. Nghiệp vụ chính và mở rộng
 
-- `php artisan test --filter=Ltw04StateTest` (logic chuyển trạng thái và HMAC; không truy cập CSDL nghiệp vụ). Các migration MariaDB không chạy với config SQLite mặc định của test Laravel; không coi ExampleTest là kiểm thử tích hợp.
-- Admin: vào trang tổng quan, xem biểu đồ và lọc ngày; tạo danh mục/sản phẩm thử, thêm hai màu/cỡ và ảnh theo màu; sửa, kiểm tra duplicate và xóa có xác nhận; điều chỉnh kho +1 rồi -1; thử tồn âm; thử upload tệp không phải ảnh.
-- Nhân viên: vào đơn hàng, đổi trả, đối soát; truy cập `/quan-tri/san-pham` và `/quan-tri/tai-khoan` phải 403. Khách hàng vào quản trị phải 403; khách chưa đăng nhập phải chuyển đến đăng nhập.
-- COD: tạo đơn mới, admin/nhân viên xác nhận, đang giao, hoàn tất. Khách gửi đổi/trả trong 7 ngày kể từ hoàn tất; duyệt khi nhận hàng, hoàn kho đúng một lần. Thử đơn đã hủy không được chuyển lại. Thử vượt số lượng đã mua và yêu cầu quá 7 ngày trên CSDL thử nghiệm.
-- Chạy các request `api.http` với session/CSRF hợp lệ của từng vai trò; không lưu cookie/CSRF thật vào repository. Chụp Network cho GET biến thể và PATCH kho.
-- Thử hai trình duyệt đặt cùng biến thể tồn kho 1: chỉ một đơn thành công; không âm kho. Thực hiện trên dữ liệu thử riêng hoặc sản phẩm thử được tạo riêng.
-- Kiểm tra Responsive 360 px, W3C 0 lỗi HTML và Lighthouse Accessibility >=90 trên 3 trang chính. Chưa có kết quả đo chính thức; phải ghi kết quả thực tế.
-- VNPay: tạo đơn, chuyển Sandbox, Return URL, IPN thật thành công/thất bại; kiểm tra sai chữ ký/sai tiền và IPN lặp; không trừ/hoàn kho hai lần. Test HMAC đơn thuần không thay thế test IPN thật. Đang chờ VNPay hướng dẫn Merchant; chưa đánh dấu đạt thanh toán thành công.
-- Hình ảnh mẫu cũ có một số màu dùng cùng ảnh: dùng quản trị biến thể để bổ sung ảnh sản phẩm đúng màu. Không cần tạo ảnh giả.
+- Biến thể sản phẩm có tổ hợp màu và cỡ duy nhất, SKU, giá, tồn kho và ảnh. Giỏ hàng giữ từng biến thể riêng biệt.
+- Đặt hàng dùng transaction, khóa dòng và trừ kho có điều kiện; kiểm tra tồn kho trên server. Hủy đơn phù hợp trạng thái phải hoàn kho một lần. Không xóa giao dịch hoặc đơn để giữ lịch sử đối soát.
+- Đổi trả trong 7 ngày từ khi hoàn tất đơn, hoàn kho khi đã nhận lại hàng theo quy trình. Hoàn tiền hoặc gửi hàng thay thế do nhân viên thực hiện ngoài hệ thống.
+- Mã giảm giá: mỗi đơn một mã, phần trăm giảm, đơn tối thiểu, hạn sử dụng, bật/tắt. Mã và số tiền giảm lưu tại lúc đặt; tổng tiền được tính lại trên server. Hai mã đã tạo trên hosting ngày 12/12/2026: FASHION10 (10%, tối thiểu 100.000 đ), FASHION20 (20%, tối thiểu 500.000 đ), hết hạn 31/12/2026. Mã trên CSDL mới cần được admin tạo lại.
+- Gợi ý kích cỡ: dùng chiều cao và cân nặng hoặc vòng eo theo nhóm sản phẩm; kiểm tra kích cỡ có bán và tồn kho theo màu. Kết quả chỉ tham khảo, không bảo đảm vừa mọi dáng người; không lưu số đo.
 
-## 7. Triển khai đúng yêu cầu giảng viên
+### VNPay Sandbox
 
-- Deploy trên hosting/VPS/cloud chạy PHP 8.2+, Composer, MariaDB/MySQL, HTTPS, document root `laravel/public`; không dùng ngrok làm link nộp. Ngrok chỉ dùng để kiểm thử IPN tạm thời.
-- Cấu hình APP_ENV=production, APP_DEBUG=false, APP_URL=https://..., SESSION_SECURE_COOKIE=true, SESSION_HTTP_ONLY=true, SESSION_SAME_SITE=lax; cấu hình VNP_RETURN_URL HTTPS. Bảo vệ uploads khỏi thực thi PHP (Nginx: chỉ phục vụ file ảnh, không xử lý PHP trong images/uploads; Apache có .htaccess đi kèm). Cấp quyền ghi cho storage, bootstrap/cache, public/images/uploads. Tài khoản CSDL ứng dụng chỉ SELECT/INSERT/UPDATE/DELETE sau khi migration bằng tài khoản có quyền DDL.
-- Chạy migration/seed trên CSDL mới trước khi đổi sang tài khoản DB quyền tối thiểu. Chạy `php artisan optimize` sau khi xong cấu hình; thiết lập cron `* * * * * cd /path/to/laravel && php artisan schedule:run >> /dev/null 2>&1` để hết hạn giữ hàng mỗi phút (cũng có kiểm tra khi mở đơn).
-- Chart.js lấy từ CDN jsDelivr bản 4.4.9. Nếu mạng chặn CDN, tải file UMD chính thức cùng giấy phép vào `public/js/` và sửa đường dẫn script trong view `quan-tri/tong-quan.blade.php`; bảng dữ liệu vẫn hiển thị khi không tải được biểu đồ.
-- Giữ kho GitHub chung của nhóm, tag btn7, nhánh feature/laravel và main; thành viên tự commit phần việc thực tế, không commit `.env`, vendor, session, log, database dump hoặc mật khẩu thật. Mỗi thành viên ghi công việc, tỉ lệ đóng góp thật vào báo cáo và ký xác nhận. Không tạo commit giả. Bổ sung video YouTube, link hosting, báo cáo PDF.
+Cấu hình `VNP_TMN_CODE`, `VNP_HASH_SECRET`, `VNP_PAY_URL`, `VNP_RETURN_URL` bằng thông tin thử nghiệm hợp lệ trong `.env`. Không dùng tiền thật, không chia sẻ khóa bí mật.
 
-## 8. Tình trạng bản cập nhật
+- Return URL hosting: `https://fashionnhom08.alwaysdata.net/vnpay-return`.
+- IPN URL hosting: `https://fashionnhom08.alwaysdata.net/vnpay-ipn`.
+- Tạo giao dịch với HMAC-SHA512 và tổng tiền sau giảm giá. Đơn VNPay giữ kho 15 phút.
+- Return URL chỉ hiển thị kết quả. IPN xác minh chữ ký, đơn, số tiền và trạng thái, xử lý có điều kiện để tránh cập nhật lặp.
+- Thiết kế hoàn kho khi hết hạn hoặc thanh toán thất bại; cần kiểm thử callback thực tế và tình huống IPN lặp/đến trước Return.
+- Hiện đã kiểm thử chuyển hướng và số tiền ở localhost. Chưa hoàn tất cấu hình VNPay và kiểm thử IPN thật trên hosting. Trong thời gian này dùng COD để kiểm thử nghiệp vụ; không giả lập xác nhận đã thanh toán trên bản công khai.
 
-Bản Laravel hợp nhất từ ZIP mới nhất của nhóm. Thêm quản trị, đơn hàng/đổi trả, bảng đối soát, thống kê, REST API, bảo mật header. Giữ nguyên mã giỏ hàng, dịch vụ đặt hàng, VNPay và Migration gốc; bổ sung màn hình đổi trả vào chi tiết đơn. Chỉ giữ dữ liệu mẫu từ nguồn cũ; không đưa log/session/CSDL đang chạy hay .env vào gói. Không triển khai, không xác nhận kết quả kiểm thử tích hợp thay người dùng. Kết quả đã kiểm tra ở môi trường xây dựng: PHP lint, JS syntax, kiểm tra Route/View tĩnh và logic trạng thái/HMAC. Cần chạy thực tế trên MariaDB/Composer của nhóm.
+## 6. Kiểm thử
 
+Lệnh kiểm thử tại thư mục `laravel/`:
 
-## Mở rộng LTW04: Mã giảm giá
+```powershell
+php artisan test --filter=Ltw04StateTest
+php artisan test --filter=Ltw04CouponTest
+node --test tests/js/ltw04-size-guide.test.cjs
+composer audit --locked
+```
 
-- Chạy `php artisan migrate` để thêm bảng `ma_giam_gia` và hai cột lịch sử trên `don_hang`. Không dùng `migrate:fresh` trên dữ liệu đang sử dụng.
-- Quản trị: `/quan-tri/ma-giam-gia`, tạo mã phần trăm 1–90, đơn tối thiểu, hạn sử dụng (ngày Việt Nam), bật/tắt. Ví dụ FASHION10 giảm 10%, đơn từ 300.000 đ. Không tự tạo mã trên production.
-- Khách: chọn hàng, xác nhận đặt hàng, nhập mã và bấm Áp dụng; tổng thanh toán được tính lại trên server. Bỏ mã để trở về giá gốc.
-- Mỗi đơn một mã; mã dùng nhiều lần, không giới hạn lượt; không tự động hoàn tiền. Đơn lưu mã và số tiền giảm tại lúc đặt, giá biến thể không đổi. COD và giao dịch VNPay cùng dùng tổng sau giảm; IPN, giữ/hủy/hoàn kho không đổi.
-- Kiểm thử thuần: `php artisan test --filter=Ltw04CouponTest`. Kiểm thử chức năng trên cơ sở dữ liệu local: mã hợp lệ, sai, hết hạn/tắt, dưới mức tối thiểu, bỏ mã, COD giảm giá và hủy đơn hoàn kho, VNPay đối chiếu số tiền sau giảm.
+Các unit test không thay thế kiểm thử tích hợp trên MariaDB/MySQL. Node.js chỉ cần cho bài kiểm thử JavaScript nêu trên. Không dùng dữ liệu thật, cookie hoặc CSRF token thật trong `api.http` đã commit.
+
+### Kết quả đã có minh chứng (12/12/2026)
+
+| Hạng mục | Kết quả ghi nhận |
+|---|---|
+| REST API | 10/10 ca trên localhost |
+| Mã giảm giá | 6 unit test, 8 assertions đạt; kiểm thử mã sai, đơn tối thiểu, bỏ mã và đặt COD |
+| Gợi ý size | Đã thử size chữ, size số, dữ liệu không hợp lệ và hết hàng; chạy được trên hosting |
+| COD có mã giảm giá trên hosting | Đơn #1: 400.000 đ - 40.000 đ = 360.000 đ |
+| Biến thể và kho | Đã thử trừ kho khi đặt và hoàn kho khi hủy COD; ảnh đổi theo màu |
+| Phân quyền | Nhân viên bị từ chối quản lý sản phẩm; admin bị từ chối đặt hàng bằng vai trò quản trị |
+| W3C (bản trước cập nhật cuối) | 0 lỗi trên trang chủ, danh sách, chi tiết |
+| Lighthouse Accessibility (bản trước cập nhật cuối) | Trang chủ 92, danh sách 96, chi tiết 92 |
+| Responsive 360px | Đã sửa tràn ngang trang chi tiết và lỗi Menu điện thoại; cần kiểm tra bản cuối |
+| VNPay localhost | Đã chuyển đến Sandbox với số tiền 440.000 đ sau giảm giá; chưa xác nhận IPN thật |
+
+### Kiểm thử cần hoàn tất trước khi nộp
+
+- Tắt JavaScript: kiểm tra các chức năng nghiệp vụ chính và biểu mẫu dự phòng.
+- Hai khách đặt cùng lúc một biến thể tồn kho 1: chỉ một đơn thành công, kho không âm.
+- Khách A không xem hoặc hủy được đơn của khách B; nhân viên không truy cập được chức năng admin.
+- Dựng lại CSDL trên DB thử riêng; kiểm tra khóa ngoại, UNIQUE, CHECK, số sản phẩm mẫu và tài khoản vai trò.
+- Thử CRUD trùng dữ liệu, khóa ngoại, upload sai loại, xóa có xác nhận; đổi trả quá hạn, vượt số lượng, hoàn kho đúng một lần.
+- Đo lại W3C 0 lỗi và Lighthouse Accessibility >=90 ở ba trang chính trên bản cuối; kiểm tra responsive 360px.
+- VNPay thật trên Sandbox: thành công, thất bại, sai chữ ký, sai số tiền, lặp IPN, IPN đến trước Return, hết hạn hoàn kho. Không ghi PASS nếu chưa thử.
+- Rà soát bảo mật, quyền DB tối thiểu và xác nhận các cấu hình triển khai.
+
+## 7. Triển khai và bảo trì
+
+Máy chủ Alwaysdata: document root là `laravel/public`, HTTPS, `APP_ENV=production`, `APP_DEBUG=false`. Đặt thông tin DB và khóa riêng trong `.env`; sử dụng cookie Secure, HttpOnly và SameSite phù hợp. Cấp quyền ghi cho `storage`, `bootstrap/cache` và thư mục ảnh tải lên cần thiết; không cho thực thi PHP trong thư mục ảnh tải lên.
+
+Lần cài mới: cài Composer dependencies, cấu hình môi trường, migration/seed trên CSDL mới; sử dụng tài khoản DB nghiệp vụ với quyền tối thiểu sau khi cài đặt (migration cần quyền DDL phù hợp).
+
+Khi cập nhật bản đang chạy:
+
+1. Sao lưu mã nguồn và CSDL, kiểm tra bản sao lưu.
+2. Chỉ cập nhật file thay đổi, giữ nguyên `.env`, ảnh tải lên và dữ liệu.
+3. Chạy migration mới nếu có, xóa cache và đưa ứng dụng hoạt động lại.
+4. Kiểm tra các chức năng bị ảnh hưởng.
+
+```bash
+php artisan migrate --force
+php artisan optimize:clear
+```
+
+Không chạy Seeder hoặc `migrate:fresh` trên CSDL hosting đang dùng. Với đơn VNPay hết hạn, có cơ chế kiểm tra khi mở đơn; nếu dùng lịch định kỳ, xác minh `php artisan schedule:list` rồi cấu hình Scheduled Tasks trên Alwaysdata gọi `php artisan schedule:run` theo lịch phù hợp. Không chạy tiến trình nền dài hạn bằng SSH.
+
+Website cần duy trì hoạt động cho đến khi công bố điểm. Không công khai mật khẩu, khóa bí mật, bản sao DB hoặc log có dữ liệu nhạy cảm. Các thay đổi bảo mật cần được kiểm tra trước khi triển khai.
