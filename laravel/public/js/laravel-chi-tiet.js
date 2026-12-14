@@ -67,6 +67,7 @@
                 qty.min = chosen.ton_kho > 0 ? '1' : '0';
                 updateQty();
                 get('nut-them-gio-hang-ct').disabled = chosen.ton_kho <= 0;
+                get('nut-mua-ngay-ct').disabled = chosen.ton_kho <= 0;
                 status.textContent = chosen.ton_kho > 0
                     ? `Đang chọn: Màu ${chosen.mau_sac} - Cỡ ${chosen.kich_thuoc} (${chosen.ton_kho} sản phẩm có sẵn).`
                     : `Biến thể Màu ${chosen.mau_sac} - Cỡ ${chosen.kich_thuoc} hiện đã hết hàng.`;

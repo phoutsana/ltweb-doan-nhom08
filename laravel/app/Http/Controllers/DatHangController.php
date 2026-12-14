@@ -11,14 +11,39 @@ use Illuminate\Validation\ValidationException;
 
 class DatHangController extends Controller
 {
+    // Direct purchase has its own checkout cart; never modify the regular cart.
+    private function checkoutItems(Request $request): array
+    {
+        $direct = $request->session()->get('checkout_buy_now');
+        if (is_array($direct)) return [$direct, array_keys($direct)];
+        return [$request->session()->get('gio_hang', []), $request->session()->get('gio_hang_chon', [])];
+    }
+
     public function batDau(Request $request, DatHangService $service)
     {
+        if ($request->boolean('mua_ngay')) {
+            $data = $request->validate([
+                'mua_ngay' => 'required|in:1',
+                'san_pham_id' => 'required|integer|min:1',
+                'bien_the_id' => 'required|integer|min:1',
+                'so_luong' => 'required|integer|min:1|max:99',
+            ]);
+            $id = (int) $data['bien_the_id'];
+            $direct = [$id => (int) $data['so_luong']];
+            $rows = $service->selectedRows($direct, [$id]);
+            if ((int) $rows[0]['sp']->id !== (int) $data['san_pham_id']) {
+                throw ValidationException::withMessages(['dat_hang' => 'Biến thể không thuộc sản phẩm đã chọn.']);
+            }
+            $request->session()->put('checkout_buy_now', $direct);
+            $request->session()->forget(['checkout_code', 'checkout_expected', 'checkout_coupon', 'checkout_discount']);
+            return redirect()->route('dat-hang');
+        }
         $data = $request->validate(['chon_khoa' => 'required|array|min:1|max:200', 'chon_khoa.*' => 'required|integer|min:1|distinct']);
         $cart = $request->session()->get('gio_hang', []);
         $selected = array_map('intval', $data['chon_khoa']);
         $service->selectedRows($cart, $selected);
         $request->session()->put('gio_hang_chon', $selected);
-        $request->session()->forget(['checkout_code', 'checkout_expected', 'checkout_coupon', 'checkout_discount']);
+        $request->session()->forget(['checkout_buy_now', 'checkout_code', 'checkout_expected', 'checkout_coupon', 'checkout_discount']);
         return redirect()->route('dat-hang');
     }
     public function applyCoupon(Request $request, DatHangService $service, MaGiamGiaService $coupons)
@@ -33,7 +58,8 @@ class DatHangController extends Controller
         $draft = array_intersect_key($data, array_flip(['ho_ten','sdt','dia_chi','ghi_chu','phuong_thuc_tt']));
         $couponCode = $request->boolean('bo_ma') ? '' : MaGiamGiaService::normalize($data['ma_giam_gia'] ?? '');
         try {
-            $rows = $service->selectedRows($request->session()->get('gio_hang', []), $request->session()->get('gio_hang_chon', []));
+            [$cart, $selected] = $this->checkoutItems($request);
+            $rows = $service->selectedRows($cart, $selected);
             $coupons->quote($couponCode, array_sum(array_column($rows, 'total')));
         } catch (ValidationException $e) {
             return redirect()->route('dat-hang')->withErrors($e->errors())->withInput($draft + ['ma_giam_gia'=>$couponCode]);
@@ -46,9 +72,14 @@ class DatHangController extends Controller
     public function show(Request $request, DatHangService $service, VnpayService $vnpay, MaGiamGiaService $coupons)
     {
         $vnpay->expireDue();
-        $selected = $request->session()->get('gio_hang_chon', []);
-        try { $rows = $service->selectedRows($request->session()->get('gio_hang', []), $selected); }
-        catch (ValidationException $e) { return redirect()->route('gio-hang')->withErrors($e->errors()); }
+        [$cart, $selected] = $this->checkoutItems($request);
+        try { $rows = $service->selectedRows($cart, $selected); }
+        catch (ValidationException $e) {
+            if ($request->session()->has('checkout_buy_now')) {
+                $request->session()->forget(['checkout_buy_now', 'checkout_code', 'checkout_expected', 'checkout_coupon', 'checkout_discount']);
+            }
+            return redirect()->route('gio-hang')->withErrors($e->errors());
+        }
         $subtotal = array_sum(array_column($rows, 'total'));
         $couponCode = (string)$request->session()->get('checkout_coupon', '');
         $discount = 0;
@@ -80,8 +111,8 @@ class DatHangController extends Controller
         if (!hash_equals((string) $request->session()->get('checkout_code', ''), $code)) return redirect()->route('gio-hang')->withErrors(['dat_hang' => 'Phiên xác nhận đã thay đổi. Vui lòng đặt hàng lại từ giỏ.']);
         if ($data['phuong_thuc_tt'] === 'vnpay_sandbox' && !$vnpay->ready()) return back()->withErrors(['vnpay' => 'Chưa cấu hình VNPay trong laravel/.env.'])->withInput();
         $vnpay->expireDue();
-        $cart = $request->session()->get('gio_hang', []);
-        $selected = $request->session()->get('gio_hang_chon', []);
+        $buyNow = $request->session()->has('checkout_buy_now');
+        [$cart, $selected] = $this->checkoutItems($request);
         // Only the server-side confirmed coupon/discount may be used to create the order.
         $couponCode = (string)$request->session()->get('checkout_coupon', '');
         if (MaGiamGiaService::normalize($data['ma_giam_gia'] ?? '') !== $couponCode) {
@@ -91,9 +122,11 @@ class DatHangController extends Controller
         $data['giam_gia_du_kien'] = (int)$request->session()->get('checkout_discount', 0);
         try { $order = $service->createCod($uid, $code, $cart, $selected, $data, $request->session()->get('checkout_expected', []), $data['phuong_thuc_tt']); }
         catch (ValidationException $e) { return redirect()->route('dat-hang')->withErrors($e->errors())->withInput($request->only('ho_ten','sdt','dia_chi','ghi_chu','phuong_thuc_tt')); }
-        foreach ($selected as $id) unset($cart[$id]);
-        $request->session()->put(['gio_hang' => $cart, 'gio_hang_chon' => []]);
-        $request->session()->forget(['checkout_code', 'checkout_expected', 'checkout_coupon', 'checkout_discount']);
+        if (!$buyNow) {
+            foreach ($selected as $id) unset($cart[$id]);
+            $request->session()->put(['gio_hang' => $cart, 'gio_hang_chon' => []]);
+        }
+        $request->session()->forget(['checkout_buy_now', 'checkout_code', 'checkout_expected', 'checkout_coupon', 'checkout_discount']);
         if ($order->phuong_thuc_tt === 'vnpay_sandbox') return redirect()->route('vnpay.thanh-toan', $order->id)->with('thanh_cong', 'Đã tạo đơn chờ thanh toán và giữ hàng 15 phút.');
         return redirect()->route('don-hang.chi-tiet', $order->id)->with('thanh_cong', 'Đặt hàng thành công! Cảm ơn bạn đã mua sắm tại Fashion Store.');
     }

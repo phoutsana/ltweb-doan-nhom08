@@ -83,11 +83,11 @@
                         </div>
                         <div class="ct-btn-pair">
                             <button id="nut-them-gio-hang-ct" type="submit" class="ct-btn ct-btn--cart" data-bt7-ct="ct029" @disabled(($selected['ton_kho'] ?? 0) <= 0)>🛒 Thêm vào giỏ hàng</button>
-                            <button id="nut-mua-ngay-ct" type="button" class="ct-btn ct-btn--buy" disabled>Mua ngay</button>
+                            <button id="nut-mua-ngay-ct" type="submit" class="ct-btn ct-btn--buy" formaction="{{ route('dat-hang.chon') }}" name="mua_ngay" value="1" @disabled(($selected['ton_kho'] ?? 0) <= 0)>Mua ngay</button>
                         </div>
                     </form>
                     <button type="button" id="nut-yeu-thich-ct" class="ct-btn ct-btn--fav" data-bt7-ct="ct030" disabled>♡ Yêu thích</button>
-                    <p>Chức năng mua ngay và yêu thích đang được chuyển sang Laravel.</p>
+                    <p>Chức năng yêu thích đang được chuyển sang Laravel.</p>
                 </div>
                 <div class="ct-perks"><span>✓ Đổi trả trong 7 ngày</span><span>✓ Kiểm tra biến thể &amp; tồn kho</span><span>✓ Hỗ trợ COD &amp; VNPay Sandbox</span></div>
             </div>
