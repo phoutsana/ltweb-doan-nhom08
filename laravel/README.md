@@ -3,7 +3,7 @@
 Dự án Laravel của nhóm 08. Thông tin đề tài và danh sách thành viên: [README gốc](../README.md).
 
 - Website: https://fashionnhom08.alwaysdata.net/
-- Video demo: https://youtu.be/u_zv7TN6wlg
+- Video demo: https://youtu.be/CbrU55kdmCk
 - Laravel 12.77.0; PHP >= 8.2 (hosting PHP 8.3); Composer; MariaDB/MySQL.
 - Blade, HTML5/CSS3, Bootstrap, JavaScript Fetch API, Chart.js.
 - Bản Laravel dùng migrations và seeders riêng, không nhập đè schema của bản PHP Bài tập 7.
@@ -118,8 +118,8 @@ Cấu hình `VNP_TMN_CODE`, `VNP_HASH_SECRET`, `VNP_PAY_URL`, `VNP_RETURN_URL` b
 - IPN URL hosting: `https://fashionnhom08.alwaysdata.net/vnpay-ipn`.
 - Tạo giao dịch với HMAC-SHA512 và tổng tiền sau giảm giá. Đơn VNPay giữ kho 15 phút.
 - Return URL chỉ hiển thị kết quả. IPN xác minh chữ ký, đơn, số tiền và trạng thái, xử lý có điều kiện để tránh cập nhật lặp.
-- Thiết kế hoàn kho khi hết hạn hoặc thanh toán thất bại; cần kiểm thử callback thực tế và tình huống IPN lặp/đến trước Return.
-- Cập nhật ngày 13/12/2026: đã kiểm thử chuyển hướng và số tiền ở localhost; giao dịch thẻ nội địa NCB trên hosting được Sandbox báo thành công, Return URL hiển thị kết quả. Website chưa nhận IPN xác nhận để cập nhật đơn hàng đã thanh toán. Nhóm đã liên hệ hỗ trợ kỹ thuật; chưa xác minh nguyên nhân chính xác. Trong thời gian này dùng COD để kiểm thử nghiệp vụ đầy đủ; không giả lập callback hoặc xác nhận thanh toán bằng tay trên bản công khai.
+- Hoàn kho khi hết hạn hoặc thanh toán thất bại; đã kiểm thử tích hợp các tình huống IPN lặp, IPN đến trước Return và hoàn kho trên local. Cần kiểm thử thêm IPN lỗi, gửi lặp và xác minh lịch hết hạn trên hosting.
+- Cập nhật cuối kỳ: đã xác nhận IPN thực tế trên hosting với đơn #12 qua NCB Sandbox; 350.000 đ giảm 35.000 đ (FASHION10), còn 315.000 đ. Chữ ký hợp lệ, số tiền khớp, nguồn `vnpay_ipn`; đơn chuyển sang Đã thanh toán. Không dùng tiền thật, không giả lập callback hoặc xác nhận thanh toán bằng tay trên bản công khai.
 
 ## 6. Kiểm thử
 
@@ -149,7 +149,7 @@ Các unit test không thay thế kiểm thử tích hợp trên MariaDB/MySQL. N
 | W3C (bản trước cập nhật cuối) | 0 lỗi trên trang chủ, danh sách, chi tiết |
 | Lighthouse Accessibility (bản trước cập nhật cuối) | Trang chủ 92, danh sách 96, chi tiết 92 |
 | Responsive 360px | Đã sửa tràn ngang trang chi tiết và lỗi Menu điện thoại; cần kiểm tra bản cuối |
-| VNPay localhost | Đã chuyển đến Sandbox với số tiền 440.000 đ sau giảm giá; chưa xác nhận IPN thật |
+| VNPay localhost | Đã chuyển đến Sandbox với số tiền 440.000 đ sau giảm giá; 13/13 ca kiểm thử VNPay đạt (5 ca chữ ký, 8 ca tích hợp IPN/hoàn kho). |
 
 ### Kết quả bổ sung có minh chứng (13/12/2026)
 
@@ -157,13 +157,13 @@ Các unit test không thay thế kiểm thử tích hợp trên MariaDB/MySQL. N
 |---|---|
 | Đổi trả / hoàn kho (hosting) | Đơn #8, yêu cầu đổi trả #1, quần jean nam Levi's (#31), biến thể Xanh / 29, số lượng 1. Tổng tồn kho giảm 15 → 14 sau khi mua, tăng lại 14 → 15 sau khi quản trị duyệt. Kết quả đạt đối với tổng tồn kho. |
 | Tồn kho theo biến thể sau duyệt | Xanh / 29: 5; Xanh / 30: 6; Xanh / 31: 4; tổng 15. Chưa có ảnh tồn kho riêng của từng biến thể trước khi duyệt để so sánh. |
-| VNPay Sandbox (hosting) | Giao dịch bằng thẻ nội địa NCB được cổng báo thành công; website hiển thị kết quả nhưng còn chờ IPN xác nhận. |
-| `VnpayCallbackSecurityTest` (local) | 5 tests passed, 6 assertions; 0,55 giây theo lần chạy ghi nhận. Commit `acaa4a3`. |
-| `AccessControlTest` (local) | 8 tests passed, 10 assertions; 0,57 giây theo lần chạy ghi nhận. Commit `584898a`. |
+| VNPay Sandbox (hosting) | Cập nhật cuối kỳ: IPN xác nhận thành công đơn #12 qua NCB Sandbox, 315.000 đ; chữ ký hợp lệ và đối soát khớp. |
+| `VnpayCallbackSecurityTest` (local) | 5 tests passed, 6 assertions; 0,55 giây theo lần chạy ghi nhận. |
+| `AccessControlTest` (local) | 8 tests passed, 10 assertions; 0,57 giây theo lần chạy ghi nhận. |
 
 Hai bộ kiểm thử bổ sung đạt 13/13 ca (16 assertions) trong hai lần chạy riêng:
 
-- VNPay: chấp nhận chữ ký hợp lệ, từ chối chữ ký sai, từ chối số tiền bị sửa sau khi ký, từ chối mã merchant sai và từ chối yêu cầu thiếu chữ ký. Dùng khóa kiểm thử, không xác nhận giao dịch thật; chưa kiểm tra trường hợp số tiền đã ký hợp lệ nhưng khác số tiền trong CSDL, callback lặp hoặc hoàn kho qua IPN.
+- VNPay: chấp nhận chữ ký hợp lệ, từ chối chữ ký sai, từ chối số tiền bị sửa sau khi ký, từ chối mã merchant sai và từ chối yêu cầu thiếu chữ ký. Dùng khóa kiểm thử, không xác nhận giao dịch thật; bộ kiểm thử chữ ký này không bao gồm trường hợp số tiền đã ký hợp lệ nhưng khác số tiền trong CSDL, callback lặp hoặc hoàn kho qua IPN. Các tình huống này được kiểm thử riêng trong bộ `VnpayIpnIntegrationTest` trên local (8/8 ca, 230 assertions).
 - Phân quyền: 5 ca HTTP kiểm tra chặn truy cập trái phép (khách chưa đăng nhập, khách vào quản trị, nhân viên vào quản lý sản phẩm, admin vào khu vực đơn riêng của khách); 3 ca kiểm tra trực tiếp middleware với vai trò hợp lệ của khách hàng, nhân viên và admin. Không tạo tài khoản thật hay thay đổi CSDL hosting; không thay thế kiểm thử quyền sở hữu từng đơn hàng hoặc kiểm thử toàn bộ nghiệp vụ.
 
 ### Các kiểm thử còn cần hoàn tất hoặc đối chiếu lại
@@ -174,7 +174,7 @@ Hai bộ kiểm thử bổ sung đạt 13/13 ca (16 assertions) trong hai lần 
 - Dựng lại CSDL trên DB thử riêng; kiểm tra khóa ngoại, UNIQUE, CHECK, số sản phẩm mẫu và tài khoản vai trò.
 - Thử CRUD trùng dữ liệu, khóa ngoại, upload sai loại, xóa có xác nhận; đổi trả quá hạn, vượt số lượng và duyệt lặp. Ca hoàn kho tổng sau duyệt đổi trả đã đạt (15 → 14 → 15); cần kiểm tra chống hoàn kho lặp và đối chiếu riêng biến thể nếu muốn xác nhận đầy đủ.
 - Đo lại W3C 0 lỗi và Lighthouse Accessibility >=90 ở ba trang chính trên bản cuối; kiểm tra responsive 360px.
-- VNPay trên Sandbox: đã có minh chứng cổng báo thành công qua thẻ NCB và Return URL; chưa nhận IPN thật trên hosting. Cần kiểm tra luồng xác nhận IPN thành công/thất bại, số tiền không khớp với đơn dù chữ ký hợp lệ, IPN lặp, IPN đến trước Return và các trường hợp hết hạn. Kiểm thử chữ ký tự động không thay thế callback thực tế; không ghi PASS cho trường hợp chưa thử.
+- VNPay trên Sandbox: đã xác nhận IPN thành công đơn #12 trên hosting. Các tình huống sai chữ ký, sai số tiền, IPN lặp, IPN đến trước Return, thất bại và hết hạn đã được kiểm thử trên local. Cần kiểm thử thêm IPN lỗi, gửi lặp và xác minh lịch hết hạn trên hosting; kiểm thử local không thay thế callback thực tế. Không ghi PASS cho trường hợp chưa thử.
 - Rà soát bảo mật, quyền DB tối thiểu (chưa đạt theo minh chứng hiện có) và xác nhận các cấu hình triển khai.
 
 ## 7. Triển khai và bảo trì
